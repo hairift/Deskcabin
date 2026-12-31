@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>Deskcabin</title>
+  <rect width="96" height="96" rx="21" fill="#193F36"/>
+  <path fill="#F9F3DF" d="M19 20h30a28 28 0 1 1 0 56H39V63h10a15 15 0 1 0 0-30H19z"/>
+  <path fill="#F9F3DF" d="M19 40h13v36H19z"/>
+  <path fill="#EDAC66" d="M39 40h13v16H39z"/>
+</svg>

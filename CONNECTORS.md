@@ -4,7 +4,7 @@ Konektor adalah program lokal yang dapat membaca pengaturan dan memanggil CLI. A
 
 ## Unduh contoh
 
-Gunakan [paket konektor untuk versi 1.0.0](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin-konektor.zip) atau folder `samples/connector` dari cabang utama. Ekstrak seluruh ZIP, lalu buka terminal di folder yang berisi `CONNECTORS.md`. Kedua contoh memerlukan Python 3.9 atau yang lebih baru serta CLI Deskcabin. Di Windows, gunakan paket ini untuk memperoleh perbaikan karakter Unicode dan pelaporan galat.
+Gunakan [paket konektor untuk versi 1.1.0](https://github.com/hairift/Deskcabin/releases/download/v1.1.0/Deskcabin-konektor.zip) atau folder `samples/connector` dari cabang utama. Ekstrak seluruh ZIP, lalu buka terminal di folder yang berisi `CONNECTORS.md`. Kedua contoh memerlukan Python 3.9 atau yang lebih baru serta CLI Deskcabin. Di Windows, peluncur menggunakan UTF-8 untuk mempertahankan karakter dalam judul tugas.
 
 ## Sebelum memasang
 
@@ -21,7 +21,7 @@ Gunakan folder baru berisi manifes dan program. Contoh berikut menjalankan pemba
 {
   "id": "laporan",
   "name": "Laporan proyek",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "run": {"macos":"bin/laporan","linux":"bin/laporan","windows":"bin/laporan.cmd"},
   "mode":"schedule",
   "every":"1h",

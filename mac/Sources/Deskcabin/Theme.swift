@@ -289,7 +289,7 @@ private struct GlassSurface<S: InsettableShape>: ViewModifier {
     let isPressed: Bool
     /// `nil` follows Settings > Appearance > Interface style.
     let style: SurfaceStyle?
-    @AppStorage(SettingKey.interfaceStyle) private var interfaceStyle: SurfaceStyle = .glass
+    @AppStorage(SettingKey.interfaceStyle) private var interfaceStyle: SurfaceStyle = .solid
 
     func body(content: Content) -> some View {
         switch style ?? interfaceStyle {
@@ -307,7 +307,7 @@ private struct GlassSurface<S: InsettableShape>: ViewModifier {
             // The hairline is the rim of a second fill, not a stroke: a cached window image
             // (`tools/snap.sh`) draws a stroked capsule's curves fainter than its straight runs.
             content
-                .background(shape.inset(by: 1).fill(Color(nsColor: .controlBackgroundColor)))
+                .background(shape.inset(by: 1).fill(WarnaKabin.kartu))
                 .background(shape.fill(.separator))
                 .overlay {
                     if isPressed { shape.fill(Color.primary.opacity(0.08)) }
@@ -369,6 +369,7 @@ struct GlassTabs<Value: Hashable>: View {
     @Binding var selection: Value
     let options: [(value: Value, title: String)]
     @Namespace private var thumb
+    @AppStorage(SettingKey.accent) private var aksen: AccentChoice = .teal
 
     var body: some View {
         HStack(spacing: 0) {
@@ -379,12 +380,12 @@ struct GlassTabs<Value: Hashable>: View {
                 } label: {
                     Text(option.title)
                         .font(.callout.weight(.medium))
-                        .foregroundStyle(isSelected ? Color.white : Color.primary)
+                        .foregroundStyle(isSelected ? (aksen == .teal ? WarnaKabin.teksAksen : Color.white) : WarnaKabin.teks)
                         .frame(maxWidth: .infinity)
                         .frame(height: 22)
                         .background {
                             if isSelected {
-                                Capsule().fill(Color.accentColor).matchedGeometryEffect(id: "thumb", in: thumb)
+                                Capsule().fill(aksen.color ?? Color.accentColor).matchedGeometryEffect(id: "thumb", in: thumb)
                             }
                         }
                         .contentShape(Capsule())

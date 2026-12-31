@@ -18,16 +18,16 @@ public static class Ui
     public static string? OverlayTint { get; set; }
     public static bool UsesTintedOverlays => OverlayTint is not null && !Accessibility.HighContrast;
 
-    private static readonly SolidColorBrush textPrimaryDark = new(Argb(0xFF, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush textPrimaryLight = new(Argb(0xE4, 0, 0, 0));
-    private static readonly SolidColorBrush textSecondaryDark = new(Argb(0xC5, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush textSecondaryLight = new(Argb(0x9E, 0, 0, 0));
-    private static readonly SolidColorBrush textTertiaryDark = new(Argb(0x87, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush textTertiaryLight = new(Argb(0x72, 0, 0, 0));
-    private static readonly SolidColorBrush cardBgDark = new(Argb(0x14, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush cardBgLight = new(Argb(0xFF, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush cardBgSecDark = new(Argb(0x0C, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush cardBgSecLight = new(Argb(0xE6, 0xF6, 0xF6, 0xF6));
+    private static readonly SolidColorBrush textPrimaryDark = new(Hex("#E6E9E3"));
+    private static readonly SolidColorBrush textPrimaryLight = new(Hex("#252D2B"));
+    private static readonly SolidColorBrush textSecondaryDark = new(Hex("#B1BDB5"));
+    private static readonly SolidColorBrush textSecondaryLight = new(Hex("#56625C"));
+    private static readonly SolidColorBrush textTertiaryDark = new(Hex("#A0ADA4"));
+    private static readonly SolidColorBrush textTertiaryLight = new(Hex("#626F69"));
+    private static readonly SolidColorBrush cardBgDark = new(Hex("#303733"));
+    private static readonly SolidColorBrush cardBgLight = new(Hex("#FFFEFA"));
+    private static readonly SolidColorBrush cardBgSecDark = new(Hex("#2A302D"));
+    private static readonly SolidColorBrush cardBgSecLight = new(Hex("#F0F1EC"));
     private static readonly SolidColorBrush cardStrokeDark = new(Argb(0x1A, 0xFF, 0xFF, 0xFF));
     private static readonly SolidColorBrush cardStrokeLight = new(Argb(0x1A, 0, 0, 0));
     private static readonly SolidColorBrush surfaceStrokeBrush = new(Argb(0x66, 0x75, 0x75, 0x75));
@@ -39,21 +39,21 @@ public static class Ui
     private static readonly SolidColorBrush subtleTerLight = new(Argb(0x07, 0, 0, 0));
     private static readonly SolidColorBrush controlStrongDark = new(Argb(0x8B, 0xFF, 0xFF, 0xFF));
     private static readonly SolidColorBrush controlStrongLight = new(Argb(0x72, 0, 0, 0));
-    private static readonly SolidColorBrush layerDark = new(Argb(0xF4, 0x11, 0x21, 0x26));
-    private static readonly SolidColorBrush layerLight = new(Argb(0xF4, 0xFC, 0xFB, 0xF5));
-    private static readonly SolidColorBrush layerAltDark = new(Argb(0xF0, 0x1B, 0x2E, 0x34));
-    private static readonly SolidColorBrush layerAltLight = new(Argb(0xF6, 0xFF, 0xFF, 0xFF));
-    private static readonly SolidColorBrush solidBaseDark = new(Argb(0xFF, 0x10, 0x20, 0x25));
-    private static readonly SolidColorBrush solidBaseLight = new(Argb(0xFF, 0xEF, 0xF5, 0xF1));
-    private static readonly SolidColorBrush solidLayerDark = new(Argb(0xFF, 0x1C, 0x30, 0x36));
-    private static readonly SolidColorBrush solidLayerLight = new(Argb(0xFF, 0xFB, 0xFB, 0xFB));
+    private static readonly SolidColorBrush layerDark = new(Hex("#202522"));
+    private static readonly SolidColorBrush layerLight = new(Hex("#F6F5F0"));
+    private static readonly SolidColorBrush layerAltDark = new(Hex("#303733"));
+    private static readonly SolidColorBrush layerAltLight = new(Hex("#FFFEFA"));
+    private static readonly SolidColorBrush solidBaseDark = new(Hex("#202522"));
+    private static readonly SolidColorBrush solidBaseLight = new(Hex("#F6F5F0"));
+    private static readonly SolidColorBrush solidLayerDark = new(Hex("#303733"));
+    private static readonly SolidColorBrush solidLayerLight = new(Hex("#FFFEFA"));
     private static readonly SolidColorBrush smokeBrush = new(Argb(0x4D, 0, 0, 0));
     private static readonly SolidColorBrush transparentBrush = new(Colors.Transparent);
     private static readonly SolidColorBrush criticalDark = new(Argb(0xFF, 0xFF, 0x99, 0xA4));
     private static readonly SolidColorBrush criticalLight = new(Argb(0xFF, 0xC4, 0x2B, 0x1C));
-    private static readonly SolidColorBrush successDark = new(Argb(0xFF, 0x6C, 0xCB, 0x5F));
-    private static readonly SolidColorBrush successLight = new(Argb(0xFF, 0x0F, 0x7B, 0x0F));
-    private static readonly SolidColorBrush cautionDark = new(Argb(0xFF, 0xFC, 0xE1, 0x00));
+    private static readonly SolidColorBrush successDark = new(Hex("#A5C7AC"));
+    private static readonly SolidColorBrush successLight = new(Hex("#285847"));
+    private static readonly SolidColorBrush cautionDark = new(Hex("#EAC582"));
     private static readonly SolidColorBrush cautionLight = new(Argb(0xFF, 0x9D, 0x5D, 0x00));
     private static Color accentColor = Argb(0xFF, 0x00, 0x78, 0xD4);
     private static SolidColorBrush accentBrush = new(accentColor);
@@ -62,7 +62,7 @@ public static class Ui
     private static Color onAccentColor = ContrastInk(accentColor);
     private static SolidColorBrush onAccentBrush = new(onAccentColor);
 
-    public static Color TextPrimaryColor => IsDark ? Argb(0xFF, 0xFF, 0xFF, 0xFF) : Argb(0xE4, 0, 0, 0);
+    public static Color TextPrimaryColor => IsDark ? textPrimaryDark.Color : textPrimaryLight.Color;
     public static Brush TextPrimary => IsDark ? textPrimaryDark : textPrimaryLight;
     public static Brush TextSecondary => IsDark ? textSecondaryDark : textSecondaryLight;
     public static Brush TextTertiary => IsDark ? textTertiaryDark : textTertiaryLight;
@@ -500,7 +500,11 @@ public static class Accent
     {
         var choice = settings.Choice(SettingKey.Accent, AccentChoice.System);
         Color color;
-        if (choice.Hex() is { } hex)
+        if (choice == AccentChoice.Pinus)
+        {
+            color = Ui.Hex(Ui.IsDark ? "#A5C7AC" : "#285847");
+        }
+        else if (choice.Hex() is { } hex)
         {
             color = Ui.Hex(hex);
         }

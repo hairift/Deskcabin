@@ -12,13 +12,11 @@ namespace Deskcabin.App;
 public sealed class ThemeBackdrop
 {
     private static readonly AccessibilitySettings Accessibility = new();
-    private static readonly string[] WelcomeColors = { "#0E9288", "#C3E7D7", "#FFA46B" };
 
     private readonly MainWindow shell;
     private readonly Grid root = new() { IsHitTestVisible = false };
     private readonly Microsoft.UI.Xaml.Shapes.Rectangle baseLayer = new();
     private readonly Microsoft.UI.Xaml.Shapes.Rectangle gradient = new();
-    private readonly Canvas jaring = BuatJaring();
     private readonly Canvas grain = new() { IsHitTestVisible = false };
     private readonly SolidColorBrush wash = new();
     private readonly LinearGradientBrush colors = new() { StartPoint = new(0, 0), EndPoint = new(1, 1) };
@@ -38,7 +36,6 @@ public sealed class ThemeBackdrop
         gradient.Fill = colors;
         root.Children.Add(baseLayer);
         root.Children.Add(gradient);
-        root.Children.Add(jaring);
         root.Children.Add(grain);
         root.SizeChanged += (_, e) =>
         {
@@ -68,8 +65,7 @@ public sealed class ThemeBackdrop
         var model = shell.Model;
         if (model.IsShowingWelcome)
         {
-            return SpaceTheme.Make(WelcomeColors, ThemeMode.Auto, 0.36,
-                SupportsDefaultGrain() ? Onboarding.DefaultProjectGrain / 100.0 : 0);
+            return SpaceTheme.Make(PaletProyek.Laguna.Warna, ThemeMode.Auto, 0.76, 0);
         }
         var id = model.Pager.CurrentId(model);
         var theme = SpaceTheme.Of(id is null ? null : model.ProjectWithId(id));
@@ -103,7 +99,8 @@ public sealed class ThemeBackdrop
         var washOpacity = showingWelcome
             ? (dark ? 0.14 : 0.10)
             : theme.BaseOpacity * (tint == ThemeTint.Sidebar ? 1 : 0.85);
-        wash.Color = Ui.Hex(theme.Base, washOpacity);
+        var palet = PaletProyek.Kenali(theme);
+        wash.Color = palet is null ? Ui.Hex(theme.Base, washOpacity) : Ui.Hex(palet.Latar(dark, theme.Intensity));
         while (colors.GradientStops.Count > theme.Stops.Length)
             colors.GradientStops.RemoveAt(colors.GradientStops.Count - 1);
         for (var index = 0; index < theme.Stops.Length; index++)
@@ -113,58 +110,12 @@ public sealed class ThemeBackdrop
             stop.Color = Ui.Hex(theme.Stops[index]);
             stop.Offset = index / (double)Math.Max(1, theme.Stops.Length - 1);
         }
-        gradient.Opacity = showingWelcome
+        gradient.Opacity = palet is not null ? 0 : showingWelcome
             ? (dark ? 0.24 : 0.16)
             : theme.Strength(isWash: false, isDark: dark) * 0.75;
-        jaring.Visibility = theme.Stops.SequenceEqual(ThemeEditor.JaringMerah, StringComparer.OrdinalIgnoreCase)
-            ? Visibility.Visible : Visibility.Collapsed;
-        jaring.Opacity = theme.Intensity * (dark ? 0.23 : 0.13);
         grain.Opacity = grainVisible ? theme.Grain * (dark ? 0.22 : 0.3) : 0;
         grain.Visibility = grainVisible ? Visibility.Visible : Visibility.Collapsed;
         if (grainVisible && lastRootSize.Width > 0 && lastRootSize.Height > 0) LayoutGrain(lastRootSize);
-    }
-
-    // Busur mengendur di tengah setiap pasang ruas seperti benang jaring.
-    private static Canvas BuatJaring()
-    {
-        const int ruas = 8;
-        const double radius = 224;
-        var hasil = new Canvas
-        {
-            Width = 0,
-            Height = 0,
-            HorizontalAlignment = HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Bottom,
-            Visibility = Visibility.Collapsed,
-            IsHitTestVisible = false,
-        };
-        var benang = Ui.HexBrush("#F3F8FF");
-        static Point Titik(double nomor, double jarak)
-        {
-            var sudut = Math.PI * nomor / (2 * ruas);
-            return new Point(Math.Cos(sudut) * jarak, -Math.Sin(sudut) * jarak);
-        }
-        for (var i = 0; i <= ruas; i++)
-        {
-            var ujung = Titik(i, radius);
-            hasil.Children.Add(new Microsoft.UI.Xaml.Shapes.Line
-            {
-                X2 = ujung.X, Y2 = ujung.Y, Stroke = benang, StrokeThickness = 1.5,
-            });
-        }
-        foreach (var jarak in new[] { 26, 48, 76, 112, 154, 204 })
-        {
-            var lengkung = new Microsoft.UI.Xaml.Shapes.Polyline { Stroke = benang, StrokeThickness = 1 };
-            var titik = new PointCollection();
-            for (var i = 0; i <= ruas * 12; i++)
-            {
-                var t = (i % 12) / 12.0;
-                titik.Add(Titik(i / 12.0, jarak * (1 - 0.18 * t * (1 - t))));
-            }
-            lengkung.Points = titik;
-            hasil.Children.Add(lengkung);
-        }
-        return hasil;
     }
 
     public bool SidebarIsDark()

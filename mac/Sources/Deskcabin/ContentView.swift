@@ -253,7 +253,9 @@ private struct WindowBackground: View {
     var body: some View {
         ZStack {
             SidebarMaterial()
-            if tint != .off {
+            if model.projects.isEmpty && model.projectDraft == nil {
+                WarnaKabin.bilah
+            } else if tint != .off {
                 PagerBackground(model: model, isWash: false)
             }
         }
@@ -270,7 +272,6 @@ private struct PageCard: View {
     @Bindable var model: AppModel
     let inset: CGFloat
     let cornerRadius: Double
-    @Environment(\.colorScheme) private var skema
     @AppStorage(SettingKey.themeTint) private var tint: ThemeTint = .window
 
     var body: some View {
@@ -307,11 +308,7 @@ private struct PageCard: View {
 
     private var cardFill: some View {
         ZStack {
-            if skema == .dark {
-                Color(red: 0.075, green: 0.11, blue: 0.125)
-            } else {
-                Color(red: 0.985, green: 0.979, blue: 0.953)
-            }
+            WarnaKabin.latar
             if tint == .window {
                 PagerBackground(model: model, isWash: true)
             }

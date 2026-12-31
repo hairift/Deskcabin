@@ -2,16 +2,16 @@
 <h1 align="center">Deskcabin</h1>
 <p align="center"><strong>Papan kerja pribadi untuk Windows, macOS dan Linux.</strong><br>Atur tugas, tenggat, catatan dan waktu kerja tanpa harus membuat akun.</p>
 <p align="center">
-  <a href="https://github.com/hairift/Deskcabin/releases/latest"><img alt="Versi 1.0.0" src="https://img.shields.io/badge/versi-1.0.0-007e79?style=flat-square"></a>
-  <img alt="Inti Rust" src="https://img.shields.io/badge/Rust-inti%20aplikasi-b64c28?style=flat-square&amp;logo=rust">
-  <img alt="Data lokal SQLite" src="https://img.shields.io/badge/SQLite-data%20lokal-21527b?style=flat-square&amp;logo=sqlite">
-  <a href="LICENSE"><img alt="GPL versi 3" src="https://img.shields.io/badge/lisensi-GPLv3-574179?style=flat-square"></a>
+  <a href="https://github.com/hairift/Deskcabin/releases/latest"><img alt="Versi 1.1.0" src="https://img.shields.io/badge/versi-1.1.0-285847?style=flat-square"></a>
+  <img alt="Inti Rust" src="https://img.shields.io/badge/Rust-inti%20aplikasi-814d3c?style=flat-square&amp;logo=rust">
+  <img alt="Data lokal SQLite" src="https://img.shields.io/badge/SQLite-data%20lokal-445856?style=flat-square&amp;logo=sqlite">
+  <a href="LICENSE"><img alt="GPL versi 3" src="https://img.shields.io/badge/lisensi-GPLv3-454742?style=flat-square"></a>
 </p>
 <p align="center"><a href="https://hairift.github.io/Deskcabin/">Situs resmi</a> · <a href="https://github.com/hairift/Deskcabin/releases/latest">Unduh aplikasi</a> · <a href="panduan/FITUR.md">150 fitur menurut platform</a> · <a href="panduan/PENGEMBANGAN.md">Panduan pengembang</a></p>
 
 ![Papan proyek Studio Pesisir di Deskcabin](site/galeri/papan.png)
 
-## Mulai di komputer Anda
+## Instalasi
 
 <img src="site/maskot.png" width="142" align="right" alt="Maskot platipus Deskcabin menyambut Anda">
 
@@ -25,7 +25,7 @@ Pilih paket sesuai sistem dan jenis prosesor. Semua paket di bawah memuat aplika
 
 Lihat [catatan rilis](RILIS.md) untuk memeriksa checksum dan status tanda tangan. Paket Windows membawa .NET dan Windows App SDK. Efek Mica membutuhkan Windows 11.
 
-## Proyek pertama dalam lima langkah
+## Membuat proyek pertama
 
 1. **Pilih bahasa.** Buka pengaturan umum dan pilih Bahasa Indonesia, atau ikuti bahasa sistem. Tersedia pula bahasa Inggris, Arab, Jerman, Spanyol, Prancis, Jepang, Korea, Portugis Brasil, Ukraina, Vietnam dan Mandarin sederhana. Windows juga menyediakan bahasa Polandia.
 2. **Buat ruang kerja.** Misalnya, buat proyek **Studio Pesisir** dengan kunci `WEB`. Tugas pertama mendapat ID `WEB-1`. Gunakan ID itu saat merujuk pekerjaan di catatan atau terminal.
@@ -40,21 +40,21 @@ Lihat [catatan rilis](RILIS.md) untuk memeriksa checksum dan status tanda tangan
 Tangkapan layar berikut direkam dari aplikasi dengan data contoh. Empat bagian pertama menampilkan Windows. Klik judul untuk membuka galeri atau lihat [hasil pengujian](panduan/VERIFIKASI.md).
 
 <details>
-<summary><strong>📋 Papan Kanban dan daftar tugas</strong></summary>
+<summary><strong>Papan Kanban dan daftar tugas</strong></summary>
 
 ![Papan Kanban](site/galeri/papan.png)
 ![Daftar menurut kolom](site/galeri/daftar.png)
 </details>
 
 <details>
-<summary><strong>🏠 Beranda dan ringkasan proyek</strong></summary>
+<summary><strong>Beranda dan ringkasan proyek</strong></summary>
 
 ![Beranda](site/galeri/beranda.png)
 ![Kemajuan proyek](site/galeri/ringkasan.png)
 </details>
 
 <details>
-<summary><strong>📝 Detail tugas, modul dan label</strong></summary>
+<summary><strong>Detail tugas, modul dan label</strong></summary>
 
 ![Detail tugas beserta catatan](site/galeri/detail.png)
 ![Modul proyek](site/galeri/modul.png)
@@ -62,20 +62,21 @@ Tangkapan layar berikut direkam dari aplikasi dengan data contoh. Empat bagian p
 </details>
 
 <details>
-<summary><strong>🌙 Mode gelap dan tema Jaring Merah</strong></summary>
+<summary><strong>Mode gelap, Senja dan Jaring Merah</strong></summary>
 
 ![Mode gelap](site/galeri/gelap.png)
+![Tema Senja](site/galeri/senja.png)
 ![Tema Jaring Merah](site/galeri/jaring.png)
 </details>
 
 <details>
-<summary><strong>🐧 Linux · Papan GTK dengan antarmuka Indonesia</strong></summary>
+<summary><strong>Linux · Papan GTK dengan antarmuka Indonesia</strong></summary>
 
 ![Papan Studio Pesisir di Linux](site/galeri/linux.png)
 </details>
 
 <details>
-<summary><strong>🍎 macOS · Tampilan terang dan gelap</strong></summary>
+<summary><strong>macOS · Tampilan terang dan gelap</strong></summary>
 
 Menu menggunakan bahasa Indonesia. Judul kartu dan nama kolom mengikuti isi proyek contoh.
 
@@ -87,28 +88,28 @@ Menu menggunakan bahasa Indonesia. Judul kartu dan nama kolom mengikuti isi proy
 
 | Bidang | Yang bisa dilakukan |
 |---|---|
-| 🗂️ Proyek | Kelola beberapa proyek, tentukan kunci, ikon dan palet masing-masing. Kelompokkan pekerjaan lewat modul, label dan sematan. |
-| 📌 Papan | Seret kartu antarkolom, ubah urutan, beralih ke daftar, saring menurut atribut dan atur informasi yang ditampilkan. |
-| 📝 Tugas | Pilih jenis tugas, bug, fitur atau penyempurnaan. Atur salah satu dari lima prioritas, tenggat, catatan Markdown dan hubungan antartugas. |
-| 🔎 Pencarian | Temukan pekerjaan lintas proyek lewat ID, judul atau isi catatan. Gunakan Ctrl+K atau ⌘K di macOS. |
-| ⏱️ Waktu | Catat durasi manual atau jalankan satu pengatur waktu. Lihat entri sebelumnya dan hapus catatan waktu yang keliru. |
-| 📎 Berkas | Lampirkan salinan lokal hingga 100 MB per berkas. Ikutkan berkas saat mencadangkan agar dapat dipulihkan bersama tugas. |
-| 🌿 Git | Hubungkan direktori kerja lokal. Masukkan ID commit untuk mendapatkan hash lengkap dan waktu commit beserta zona waktunya. Jalur repositori tidak ikut diekspor. |
-| 🕘 Riwayat | Telusuri siapa yang mengubah tugas dan kapan. Pulihkan nilai lama sebagai perubahan baru, atau arsipkan tugas yang belum diperlukan. |
-| 🧩 Integrasi | Hubungkan klien MCP, kelola klaim agen dan jalankan konektor. Impor data Jira atau Linear dari CSV, atau GitHub dari JSON melalui CLI. |
-| 💾 Data | Simpan data di SQLite, ekspor satu atau semua proyek dan gunakan cadangan untuk pemulihan. |
+| Proyek | Kelola beberapa proyek, tentukan kunci, ikon dan palet masing-masing. Kelompokkan pekerjaan lewat modul, label dan sematan. |
+| Papan | Seret kartu antarkolom, ubah urutan, beralih ke daftar, saring menurut atribut dan atur informasi yang ditampilkan. |
+| Tugas | Pilih jenis tugas, bug, fitur atau penyempurnaan. Atur salah satu dari lima prioritas, tenggat, catatan Markdown dan hubungan antartugas. |
+| Pencarian | Temukan pekerjaan lintas proyek lewat ID, judul atau isi catatan. Gunakan Ctrl+K atau ⌘K di macOS. |
+| ⏱Waktu | Catat durasi manual atau jalankan satu pengatur waktu. Lihat entri sebelumnya dan hapus catatan waktu yang keliru. |
+| Berkas | Lampirkan salinan lokal hingga 100 MB per berkas. Ikutkan berkas saat mencadangkan agar dapat dipulihkan bersama tugas. |
+| Git | Hubungkan direktori kerja lokal. Masukkan ID commit untuk mendapatkan hash lengkap dan waktu commit beserta zona waktunya. Jalur repositori tidak ikut diekspor. |
+| Riwayat | Telusuri siapa yang mengubah tugas dan kapan. Pulihkan nilai lama sebagai perubahan baru, atau arsipkan tugas yang belum diperlukan. |
+| Integrasi | Hubungkan klien MCP, kelola klaim agen dan jalankan konektor. Impor data Jira atau Linear dari CSV, atau GitHub dari JSON melalui CLI. |
+| Data | Simpan data di SQLite, ekspor satu atau semua proyek dan gunakan cadangan untuk pemulihan. |
 
 **Perbedaan platform.** macOS memiliki beberapa gaya beranda dan ringkasan. Windows menyediakan panduan proyek pertama serta pengaturan papan per proyek. Di Linux, beberapa operasi Git dan konektor memerlukan terminal. Lihat [matriks lengkap](panduan/FITUR.md) untuk memeriksa dukungan setiap fungsi.
 
-## Warna dan gerakan
+## Tema dan transisi
 
 Pilih mode sistem, terang atau gelap dalam pengaturan tampilan. Gunakan editor tema proyek untuk memilih palet dan menyesuaikan hingga tiga warna. Pilihan mode aplikasi dan warna proyek dapat diatur terpisah.
 
 | Palet | Karakter | Warna dasar |
 |---|---|---|
-| Laguna | Hijau laut dengan aksen pasir untuk tampilan terang | `#03897F` · `#72D8CA` · `#FFE6AA` |
-| Senja | Jingga, aprikot dan ungu dengan mode otomatis | `#FA774D` · `#FFBD78` · `#A35B9A` |
-| Jaring Merah | Merah dan biru malam dengan kontras tinggi | `#CE1737` · `#142345` · `#1650A6` |
+| Laguna | Hijau sage dengan aksen pinus pada latar putih hangat | `#DCE6DF` · `#89A99B` · `#315C50` |
+| Senja | Tanah liat dan cokelat hangat, mengikuti mode aplikasi | `#ECE0D6` · `#C08C6B` · `#814D3C` |
+| Jaring Merah | Merah bata dan arang dengan Miles Morales di bilah sisi | `#272631` · `#713C49` · `#B9535B` |
 
 Saat mode berganti, sapuan tinta menyebar dari sudut kanan atas sekitar 1,5 detik. Pengaturan pengurangan gerakan sistem dapat menonaktifkan efek ini. Coba juga tombol tema di [situs Deskcabin](https://hairift.github.io/Deskcabin/).
 

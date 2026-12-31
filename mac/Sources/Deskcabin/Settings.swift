@@ -92,8 +92,8 @@ enum SettingKey {
             taskPanelWidth: TaskPanel.defaultWidth,
             foldedSidebarSections: "",
             sidebarAutoHides: true,
-            cardStyle: SurfaceStyle.glass.rawValue,
-            interfaceStyle: SurfaceStyle.glass.rawValue,
+            cardStyle: SurfaceStyle.solid.rawValue,
+            interfaceStyle: SurfaceStyle.solid.rawValue,
             pageFrame: true,
             pageFrameWidth: PageFrame.defaultWidth,
             pageCornerRadius: PageFrame.defaultCornerRadius,
@@ -179,7 +179,7 @@ enum AccentChoice: String, CaseIterable, Identifiable {
         case .red: .red
         case .orange: .orange
         case .green: .green
-        case .teal: .teal
+        case .teal: WarnaKabin.aksen
         case .graphite: .gray
         }
     }
@@ -426,6 +426,7 @@ struct Themed: ViewModifier {
     func body(content: Content) -> some View {
         content
             .tint(accent.color)
+            .foregroundStyle(WarnaKabin.teks, WarnaKabin.redup)
             .onChange(of: appearance, initial: true) { lama, baru in
                 TransisiTinta.terapkan(baru, animasi: lama != baru)
             }

@@ -171,12 +171,14 @@ public sealed class MainWindow : Window
         {
             if (!Root.IsLoaded) return;
             Ui.IsDark = Root.ActualTheme == ElementTheme.Dark;
+            Accent.Apply(Application.Current.Resources, Settings);
             UpdateChromeTheme();
             RenderNow();
         };
         Root.Loaded += (_, _) =>
         {
             Ui.IsDark = Root.ActualTheme == ElementTheme.Dark;
+            Accent.Apply(Application.Current.Resources, Settings);
             UpdateChromeTheme();
             RenderNow();
         };

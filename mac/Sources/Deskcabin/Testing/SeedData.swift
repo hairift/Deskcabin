@@ -23,7 +23,12 @@ enum SeedData {
 
         let website = try store.createProject(name: "Personal Website")
         _ = try store.updateProject(project: copy(website) {
-            $0.key = "WEB"; $0.icon = "globe"; $0.themeColors = ["#6E5BF0", "#C45BD8"]; $0.themeGrain = 25
+            $0.key = "WEB"
+            $0.icon = "globe"
+            $0.themeColors = PaletKabin.laguna.kode
+            $0.themeMode = PaletKabin.laguna.mode
+            $0.themeIntensity = 76
+            $0.themeGrain = 0
         })
         _ = try store.createLane(projectId: website.id, name: "Review", status: .doing)
         let labels = [

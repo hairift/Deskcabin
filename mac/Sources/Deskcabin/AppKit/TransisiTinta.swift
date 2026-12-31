@@ -36,17 +36,21 @@ enum TransisiTinta {
         lapisan.setAccessibilityElement(false)
         isi.addSubview(lapisan, positioned: .above, relativeTo: nil)
 
+        // Matikan interpolasi implisit pada bingkai awal supaya tema baru tidak berkedip.
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        defer { CATransaction.commit() }
         let topeng = CAShapeLayer()
         topeng.frame = lapisan.bounds
         let sapuan = CAKeyframeAnimation(keyPath: "path")
-        let langkah = (0...30).map { indeks in
-            lintasan(lapisan.bounds, kemajuan: CGFloat(indeks) / 30, terbalik: lapisan.isFlipped)
+        let langkah = (0...24).map { indeks in
+            lintasan(lapisan.bounds, kemajuan: CGFloat(indeks) / 24, terbalik: lapisan.isFlipped)
         }
         topeng.path = langkah.last
         lapisan.layer?.mask = topeng
         sapuan.values = langkah
         sapuan.duration = 1.5
-        sapuan.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        sapuan.timingFunction = CAMediaTimingFunction(controlPoints: 0.35, 0.03, 0.38, 1)
         topeng.add(sapuan, forKey: "tinta")
         DispatchQueue.main.asyncAfter(deadline: .now() + sapuan.duration) { [weak lapisan] in
             lapisan?.removeFromSuperview()
@@ -61,13 +65,16 @@ enum TransisiTinta {
         let awal = terbalik ? area.minY : area.maxY
         let arah: CGFloat = terbalik ? 1 : -1
         jalur.move(to: CGPoint(x: area.minX, y: awal))
-        for i in 0...200 {
-            let sudut = CGFloat(i) * .pi / 400
-            let gelombang = 0.075 * sin(17 * sudut) + 0.045 * cos(39 * sudut)
-            let riak = 0.022 * sin(127 * sudut) + 0.012 * cos(247 * sudut)
+        let fase = 4 * kemajuan
+        for i in 0...540 {
+            let sudut = CGFloat(i) * .pi / 1080
+            let gelombang = 0.055 * sin(17 * sudut + fase) + 0.042 * sin(38 * sudut)
+            let riak = 0.022 * cos(93 * sudut + fase) + 0.012 * sin(201 * sudut)
+            let pusaran = 0.026 * sin(75 * sudut + fase) + 0.012 * cos(178 * sudut - fase)
+            let arahTinta = sudut + sin(2 * sudut) * pusaran
             let radius = jarak * (1 + gelombang + riak)
-            jalur.addLine(to: CGPoint(x: area.maxX - radius * cos(sudut),
-                                      y: awal + arah * radius * sin(sudut)))
+            jalur.addLine(to: CGPoint(x: area.maxX - radius * cos(arahTinta),
+                                      y: awal + arah * radius * sin(arahTinta)))
         }
         jalur.addLine(to: CGPoint(x: area.maxX, y: awal + arah * area.height))
         jalur.addLine(to: CGPoint(x: area.minX, y: awal + arah * area.height))

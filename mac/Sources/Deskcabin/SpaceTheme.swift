@@ -2,6 +2,26 @@ import AppKit
 import DeskcabinCore
 import SwiftUI
 
+/// Warna mengikuti tampilan jendela atau mode bilah samping masing-masing proyek.
+enum WarnaKabin {
+    static let latar = pasangan(0xF6F5F0, 0x202522)
+    static let kartu = pasangan(0xFFFEFA, 0x303733)
+    static let teks = pasangan(0x252D2B, 0xE6E9E3)
+    static let redup = pasangan(0x56625C, 0xB1BDB5)
+    static let bilah = pasangan(0xDFE7DE, 0x252D29)
+    static let aksen = pasangan(0x285847, 0xA5C7AC)
+    static let teksAksen = pasangan(0xFFFFFF, 0x202522)
+
+    private static func pasangan(_ terang: Int, _ gelap: Int) -> Color {
+        Color(nsColor: NSColor(name: nil) { tampilan in
+            let rgb = tampilan.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? gelap : terang
+            return NSColor(srgbRed: CGFloat(rgb >> 16) / 255,
+                           green: CGFloat((rgb >> 8) & 255) / 255,
+                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        })
+    }
+}
+
 /// A project's window theme: a gradient of up to three colors, a light, dark, or system look for the
 /// sidebar, how strongly it tints, and grain. Two themes blend by any fraction, so a swipe carries the
 /// window from one project's colors to the next.
@@ -16,6 +36,8 @@ struct SpaceTheme: Equatable {
     var intensity: Double
     /// 0 to 1.
     var grain: Double
+    var bidangDatar = false
+    var dasarGelap = false
 
     static let none = SpaceTheme(colors: [.gray], mode: .auto, intensity: 0, grain: 0)
 
@@ -47,6 +69,9 @@ struct SpaceTheme: Equatable {
             intensity: Double(project.themeIntensity.clamped(to: 0...100)) / 100,
             grain: Double(project.themeGrain.clamped(to: 0...100)) / 100
         )
+        let palet = PaletKabin.cocok(project)
+        bidangDatar = palet != nil
+        dasarGelap = palet?.mode == .dark
     }
 
     /// The theme colors, or the project color when none are set.
@@ -72,6 +97,8 @@ struct SpaceTheme: Equatable {
         var mixed = self
         mixed.stops = zip(stops, other.stops).map { $0.mix(with: $1, by: t) }
         mixed.mode = t < 0.5 ? mode : other.mode
+        mixed.bidangDatar = t < 0.5 ? bidangDatar : other.bidangDatar
+        mixed.dasarGelap = t < 0.5 ? dasarGelap : other.dasarGelap
         mixed.base = base.mix(with: other.base, by: t)
         mixed.baseOpacity = baseOpacity + (other.baseOpacity - baseOpacity) * t
         mixed.intensity = intensity + (other.intensity - intensity) * t
@@ -168,8 +195,17 @@ struct ThemeBackground: View, Animatable {
                 let base = shown.baseOpacity > 0 ? shown.base : Color(white: isDark ? 0.13 : 0.965)
                 base.opacity(0.92 * shown.intensity)
             }
-            LinearGradient(colors: shown.stops, startPoint: .topLeading, endPoint: .bottomTrailing)
-                .opacity(strength)
+            if shown.bidangDatar {
+                let warna = shown.stops[0]
+                // Jaga kontras saat pengguna mengganti mode terang atau gelap secara manual.
+                let latar = isDark ? Color(white: 0.11) : Color(white: 0.98)
+                let kadar = shown.dasarGelap == isDark ? 1.0 : 0.14
+                latar.mix(with: warna, by: kadar)
+                    .opacity(isWash ? 0.04 * shown.intensity : min(1, shown.intensity * 1.3))
+            } else {
+                LinearGradient(colors: shown.stops, startPoint: .topLeading, endPoint: .bottomTrailing)
+                    .opacity(strength)
+            }
             if shown.grain > 0 && strength > 0 {
                 Grain.image
                     .resizable(resizingMode: .tile)

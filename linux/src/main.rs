@@ -111,6 +111,7 @@ pub struct State {
     pub language: String,
     /// The window is narrow (half a screen in a tiling layout): less sits side by side.
     pub compact: bool,
+    pub ruang_ilustrasi: bool,
     pub version: i64,
 }
 
@@ -680,6 +681,16 @@ fn build(application: &gtk::Application) {
     let a = app.clone();
     win.connect_realize(move |win| {
         let Some(surface) = win.surface() else { return };
+        let tampilan = a.clone();
+        tampilan.st.borrow_mut().ruang_ilustrasi = surface.height() >= 730;
+        surface.connect_height_notify(move |surface| {
+            // Sisakan tinggi untuk navigasi, lalu gambar ulang hanya saat melewati ambang.
+            let cukup = surface.height() >= 730;
+            if tampilan.st.borrow().ruang_ilustrasi != cukup {
+                tampilan.st.borrow_mut().ruang_ilustrasi = cukup;
+                tampilan.refresh();
+            }
+        });
         let a = a.clone();
         surface.connect_width_notify(move |surface| {
             let compact = surface.width() < 1100;

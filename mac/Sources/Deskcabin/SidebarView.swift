@@ -1,3 +1,4 @@
+import AppKit
 import DeskcabinCore
 import SwiftUI
 
@@ -12,6 +13,20 @@ struct SidebarView: View {
     @AppStorage(SettingKey.themeTint) private var tint: ThemeTint = .window
     @Environment(\.colorScheme) private var systemScheme
 
+    @ViewState private var cukupTinggi = false
+
+    private static let miles: NSImage? = {
+        guard let url = Bundle.main.url(forResource: "miles", withExtension: "png") else { return nil }
+        return NSImage(contentsOf: url)
+    }()
+
+    private var tampilkanMiles: Bool {
+        guard cukupTinggi, tint != .off,
+              let id = model.pager.currentID(model: model),
+              let proyek = model.project(withID: id), proyek.themeIntensity > 0 else { return false }
+        return PaletKabin.cocok(proyek)?.kode == PaletKabin.jaring.kode
+    }
+
     /// A project's light or dark mode, once its page leads.
     private var forcedScheme: ColorScheme? {
         model.spaceScheme(tint: tint)
@@ -21,10 +36,20 @@ struct SidebarView: View {
         VStack(alignment: .leading, spacing: 0) {
             header
             SpaceBar(model: model)
-                .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                .background(WarnaKabin.kartu.opacity(0.65), in: RoundedRectangle(cornerRadius: 8))
                 .padding(.horizontal, 10)
                 .padding(.bottom, 10)
             PagerPages(model: model)
+            if tampilkanMiles, let gambar = Self.miles {
+                Image(nsImage: gambar)
+                    .resizable().scaledToFit()
+                    .frame(width: 128, height: 150)
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 8)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                    .transition(.identity)
+            }
             Divider().padding(.horizontal, 14)
             HStack(spacing: 8) {
                 AppIconTile(style: .columns, isDark: (forcedScheme ?? systemScheme) == .dark)
@@ -45,6 +70,7 @@ struct SidebarView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
         }
+        .onGeometryChange(for: Bool.self) { $0.size.height >= 700 } action: { cukupTinggi = $0 }
         .environment(\.colorScheme, forcedScheme ?? systemScheme)
         .background(SwipeCatcher { event, inside in
             model.pager.handle(event, inside: inside, model: model)
@@ -341,7 +367,7 @@ struct SidebarRow: View {
     private var warnaIkon: Color {
         if let tint { return tint }
         switch symbol {
-        case "square.grid.2x2": return .teal
+        case "square.grid.2x2": return WarnaKabin.aksen
         case "square.stack.3d.up": return .blue
         case "tag": return .pink
         case "shippingbox": return .orange

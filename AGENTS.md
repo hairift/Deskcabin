@@ -106,9 +106,9 @@ Periksa izin kode konektor sebelum mengaktifkannya. Rahasia dimasukkan lewat std
 
 ## Lokasi data
 
-- macOS — `~/Library/Application Support/Deskcabin/Deskcabin.sqlite`
-- Linux — `~/.local/share/Deskcabin/Deskcabin.sqlite`
-- Windows — `%APPDATA%\Deskcabin\Deskcabin.sqlite`
+- macOS · `~/Library/Application Support/Deskcabin/Deskcabin.sqlite`
+- Linux · `~/.local/share/Deskcabin/Deskcabin.sqlite`
+- Windows · `%APPDATA%\Deskcabin\Deskcabin.sqlite`
 
 Gunakan `--store <jalur>` atau DESKCABIN_STORE untuk berkas uji terpisah.
 Simpan folder `attachments/` bersama ekspor. Batas tiap berkas 100 MB.

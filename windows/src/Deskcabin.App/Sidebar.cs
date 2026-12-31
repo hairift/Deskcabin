@@ -19,6 +19,14 @@ public sealed class SidebarView
     private ThemeBackdrop? peekBackdrop;
     private bool floating;
     private readonly Grid pages = new();
+    private readonly Image miles = new()
+    {
+        Stretch = Stretch.Uniform,
+        HorizontalAlignment = HorizontalAlignment.Center,
+        VerticalAlignment = VerticalAlignment.Top,
+        IsHitTestVisible = false,
+        Visibility = Visibility.Collapsed,
+    };
     private readonly Grid spaceBar = new() { Height = 52 };
     private readonly StackPanel homeArea = new() { Margin = new Thickness(8, 4, 8, 4) };
     private readonly SolidColorBrush primaryInk = new();
@@ -42,7 +50,11 @@ public sealed class SidebarView
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        Grid.SetRow(homeArea, 2);
+        root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        Grid.SetRow(miles, 2);
+        root.Children.Add(miles);
+        root.SizeChanged += (_, _) => PerbaruiMiles();
+        Grid.SetRow(homeArea, 3);
         root.Children.Add(homeArea);
         Grid.SetRow(pages, 1);
         pages.Clip = new RectangleGeometry();
@@ -109,7 +121,7 @@ public sealed class SidebarView
         if (peekBackdrop is null)
         {
             peekBackdrop = new ThemeBackdrop(shell);
-            Grid.SetRowSpan(peekBackdrop.Element, 3);
+            Grid.SetRowSpan(peekBackdrop.Element, 4);
             root.Children.Insert(0, peekBackdrop.Element);
         }
         var dark = shell.Backdrop.SidebarIsDark();
@@ -120,13 +132,29 @@ public sealed class SidebarView
         peekBackdrop.Render();
     }
 
+    // Ilustrasi memiliki baris sendiri sehingga daftar proyek tetap dapat digulir.
+    private void PerbaruiMiles()
+    {
+        var tampil = root.ActualHeight >= 620 && !Accessibility.HighContrast &&
+            shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Window) != ThemeTint.Off &&
+            PaletProyek.Kenali(shell.Backdrop.CurrentTheme()) == PaletProyek.Jaring;
+        if (tampil)
+        {
+            miles.Source ??= AppIcon.Gambar("miles.png");
+            miles.Height = Math.Clamp(root.ActualHeight - 592, 108, 192);
+            miles.Width = miles.Height * 786 / 918;
+        }
+        miles.Visibility = tampil ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     public void ApplyTheme()
     {
+        PerbaruiMiles();
         UpdatePeekTheme();
         var dark = shell.Backdrop.SidebarIsDark();
         root.RequestedTheme = dark ? ElementTheme.Dark : ElementTheme.Light;
-        primaryInk.Color = dark ? Ui.Argb(0xFF, 0xFF, 0xFF, 0xFF) : Ui.Argb(0xE4, 0, 0, 0);
-        secondaryInk.Color = dark ? Ui.Argb(0xC5, 0xFF, 0xFF, 0xFF) : Ui.Argb(0x9E, 0, 0, 0);
+        primaryInk.Color = Ui.Hex(dark ? "#E6E9E3" : "#252D2B");
+        secondaryInk.Color = Ui.Hex(dark ? "#B1BDB5" : "#56625C");
         tertiaryInk.Color = dark ? Ui.Argb(0x87, 0xFF, 0xFF, 0xFF) : Ui.Argb(0x72, 0, 0, 0);
         subtleFill.Color = dark ? Ui.Argb(0x0F, 0xFF, 0xFF, 0xFF) : Ui.Argb(0x09, 0, 0, 0);
         shell.UpdateChromeTheme();
@@ -273,10 +301,10 @@ public sealed class SidebarView
         var gelap = shell.Backdrop.SidebarIsDark();
         return Ui.HexBrush(tab switch
         {
-            ProjectTab.Overview => gelap ? "#FFB780" : "#9D4408",
-            ProjectTab.WorkItems => gelap ? "#69E5CF" : "#00635E",
-            ProjectTab.Modules => gelap ? "#AACBFF" : "#244EA4",
-            _ => gelap ? "#FFB1CA" : "#932654",
+            ProjectTab.Overview => gelap ? "#E7B690" : "#9D4408",
+            ProjectTab.WorkItems => gelap ? "#A5C7AC" : "#285847",
+            ProjectTab.Modules => gelap ? "#AFBED1" : "#405C75",
+            _ => gelap ? "#DCACB6" : "#794351",
         });
     }
 

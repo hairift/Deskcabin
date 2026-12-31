@@ -223,7 +223,7 @@ private struct SidebarSettings: View {
 private struct AppearanceSettings: View {
     @AppStorage(SettingKey.appearance) private var appearance: AppAppearance = .system
     @AppStorage(SettingKey.accent) private var accent: AccentChoice = .teal
-    @AppStorage(SettingKey.interfaceStyle) private var interfaceStyle: SurfaceStyle = .glass
+    @AppStorage(SettingKey.interfaceStyle) private var interfaceStyle: SurfaceStyle = .solid
     @AppStorage(SettingKey.density) private var density: CardDensity = .comfortable
     @AppStorage(SettingKey.homeStyle) private var homeStyle: HomeStyle = .standard
     @AppStorage(SettingKey.homeShape) private var homeShape: HomeShape = .rounded
@@ -434,7 +434,7 @@ private struct BoardSettings: View {
     @AppStorage(SettingKey.doneWindow) private var doneWindow: DoneWindow = .month
     @AppStorage(SettingKey.swimlanes) private var swimlanes: SwimlaneGroup = .none
     @AppStorage(SettingKey.showBacklogColumn) private var showsBacklog = true
-    @AppStorage(SettingKey.cardStyle) private var cardStyle: SurfaceStyle = .glass
+    @AppStorage(SettingKey.cardStyle) private var cardStyle: SurfaceStyle = .solid
 
     var body: some View {
         Form {

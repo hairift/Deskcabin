@@ -53,7 +53,7 @@ impl Rgb {
         let (light, dark) = match token {
             "indigo" => ("5856D6", "5E5CE6"),
             "blue" => ("007AFF", "0A84FF"),
-            "teal" => ("08746F", "14827C"),
+            "teal" => ("285847", "A5C7AC"),
             "green" => ("28CD41", "32D74B"),
             "yellow" => ("FFCC00", "FFD60A"),
             "orange" => ("FF9500", "FF9F0A"),
@@ -106,10 +106,7 @@ pub fn theme_colors(project: &Project) -> Vec<Rgb> {
     if colors.is_empty() { vec![Rgb::token(&project.color)] } else { colors }
 }
 
-/// Named colors for this project and appearance, then the fixed rules. Every color is mixed here to
-/// an opaque one, so the window paints two gradients and flat fills: nothing to blend per frame.
-/// The numbers are the Mac app's (`ThemeBackground`): the sidebar takes the gradient at
-/// 0.25 + 0.55 x intensity, the page a wash of it at 0.22 x intensity.
+/// Palet bawaan menggunakan bidang rata. Warna kustom tetap memakai gradasi.
 pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String {
     let (colors, mode, intensity) = match project {
         Some(p) => (theme_colors(p), p.theme_mode, p.theme_intensity.clamp(0, 100) as f64 / 100.0),
@@ -126,17 +123,35 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
         ThemeMode::Dark => true,
         ThemeMode::Auto => dark,
     };
-    let base = if side_dark { Rgb(0.025, 0.14, 0.16) } else { Rgb(0.9, 0.965, 0.94) };
-    let strength = (0.07 + 0.65 * intensity) * if side_dark { 0.85 } else { 0.63 };
-    let win = stops.map(|s| base.mix(s, strength).css());
-    // The page: the window background color with the same gradient washed over it.
-    let page_base = if dark { Rgb(0.055, 0.106, 0.125) } else { Rgb(1.0, 0.99, 0.965) };
-    let wash = intensity * if dark { 0.55 } else { 0.7 } * 0.22;
+    let warna = |kode: &str| Rgb::hex(kode).expect("kode warna bawaan");
+    let dasar = warna(if side_dark { "#29322D" } else { "#DFE7DE" });
+    let palet = project.map(|p| p.theme_colors.as_slice()).unwrap_or_default();
+    let jaring = crate::pickers::jaring_merah(palet);
+    let bawaan = palet.is_empty() || palet == crate::pickers::LAGUNA || palet == crate::pickers::SENJA || jaring;
+    let win = if bawaan {
+        let latar = match (palet.is_empty(), side_dark, jaring) {
+            (true, _, _) => dasar,
+            (_, true, true) => dasar.mix(stops[0], intensity),
+            (_, true, false) => dasar.mix(stops[2], intensity * 0.5),
+            (_, false, true) => dasar.mix(stops[2], intensity * 0.3),
+            _ => dasar.mix(stops[0], intensity),
+        };
+        [latar.css(), latar.css(), latar.css()]
+    } else {
+        let kekuatan = intensity * if side_dark { 0.51 } else { 0.40 };
+        stops.map(|s| dasar.mix(s, kekuatan).css())
+    };
+    let page_base = warna(if dark { "#202522" } else { "#F6F5F0" });
+    let wash = if bawaan { 0.0 } else { intensity * 0.095 };
     let pages = stops.map(|s| page_base.mix(s, wash));
     let page = pages[1];
-    let lane = page.mix(Rgb::gray(0.0), if dark { 0.12 } else { 0.035 });
-    let card = if dark { Rgb(0.116, 0.185, 0.205) } else { Rgb::gray(1.0) };
-    let fg = |is_dark: bool| if is_dark { "#F4FAF8" } else { "#14353B" };
+    let lane = page.mix(Rgb::gray(if dark { 1.0 } else { 0.0 }), 0.035);
+    let card = warna(if dark { "#303733" } else { "#FFFEFA" });
+    let fg = |gelap: bool| if gelap { "#E6E9E3" } else { "#252D2B" };
+    let redup = |gelap: bool| if gelap { "#B1BDB5" } else { "#56625C" };
+    // Sesuaikan kontras tombol untuk warna aksen pilihan pengguna.
+    let terang = accent.0 * 0.299 + accent.1 * 0.587 + accent.2 * 0.114;
+    let teks_aksen = if terang > 0.55 { "#202522" } else { "#FFFFFF" };
     // Grain is a small noise tile over the gradients, there only for projects that turn it up; the
     // page takes it at half strength.
     let percent = project.map(|p| p.theme_grain.clamp(0, 100)).unwrap_or(0);
@@ -153,7 +168,7 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
         "@define-color win_a {};\n@define-color win_b {};\n@define-color win_c {};\n@define-color sb_fg {};\n\
          @define-color page_a {};\n@define-color page_c {};\n\
          @define-color page_bg {};\n@define-color page_fg {};\n@define-color lane_bg {};\n@define-color card_bg {};\n\
-         @define-color border {};\n@define-color accent {};\n{}{}{}",
+         @define-color border {};\n@define-color accent {};\n@define-color teks_aksen {};\n@define-color redup {};\n@define-color redup_sisi {};\n{}{}{}",
         win[0],
         win[1],
         win[2],
@@ -166,6 +181,9 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
         card.css(),
         if dark { "rgba(255,255,255,0.10)" } else { "rgba(0,0,0,0.10)" },
         accent.css(),
+        teks_aksen,
+        redup(dark),
+        redup(side_dark),
         include_str!("style.css"),
         grain(".dc-ruang", "@win_a, @win_b, @win_c", grain_tile(side_dark, percent * 10)),
         grain(".ob-page", "@page_a, @page_bg, @page_c", if wash > 0.0 { grain_tile(dark, percent * 5) } else { None }),

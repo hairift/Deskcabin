@@ -20,11 +20,7 @@ internal static class Galeri
         if (data.Projects(true).Count != 0)
             throw new InvalidOperationException("Galeri membutuhkan basis data kosong.");
         var proyek = data.CreateProject("Studio Pesisir");
-        data.UpdateProject(proyek with
-        {
-            Key = "WEB", Icon = "globe", ThemeColors = new() { "#03897F", "#72D8CA", "#FFE6AA" },
-            ThemeIntensity = 65, ThemeGrain = 15,
-        });
+        data.UpdateProject(PaletProyek.Laguna.Terapkan(proyek with { Key = "WEB", Icon = "globe" }));
         var desain = data.CreateLabel(proyek.Id, "Desain", "pink");
         var konten = data.CreateLabel(proyek.Id, "Konten", "teal");
         var teknik = data.CreateLabel(proyek.Id, "Teknis", "blue");
@@ -65,15 +61,23 @@ internal static class Galeri
             Directory.CreateDirectory(folder);
             var model = jendela.Model;
             var akar = jendela.Root;
-            jendela.AppWindow.Resize(new SizeInt32(1512, 930));
-            await Task.Delay(1000);
+            // Ukuran desktop virtual CI dapat lebih kecil dari papan empat kolom.
+            await Task.Delay(600);
+            const int lebar = 1500, tinggi = 960;
+            var skala = akar.XamlRoot?.RasterizationScale ?? 1;
+            jendela.AppWindow.MoveAndResize(new RectInt32(0, 0, (int)(lebar * skala), (int)(tinggi * skala)));
+            akar.HorizontalAlignment = HorizontalAlignment.Left;
+            akar.VerticalAlignment = VerticalAlignment.Top;
+            akar.Width = lebar;
+            akar.Height = tinggi;
+            await Task.Delay(500);
             async Task Simpan(string nama)
             {
                 jendela.RenderNow();
                 await Task.Delay(750);
                 akar.UpdateLayout();
                 var gambar = new RenderTargetBitmap();
-                await gambar.RenderAsync(akar);
+                await gambar.RenderAsync(akar, lebar, tinggi);
                 var piksel = (await gambar.GetPixelsAsync()).ToArray();
                 if (piksel.Length == 0) throw new InvalidOperationException("Jendela kosong.");
                 // Komposisikan area Mica yang transparan di atas warna dasar jendela.
@@ -113,11 +117,14 @@ internal static class Galeri
             await Simpan("beranda");
             model.Destination = Destination.Project(model.Projects.First().Id);
             model.ProjectTab = ProjectTab.WorkItems;
+            var proyek = model.Projects.First();
+            model.UpdateProject(PaletProyek.Senja.Terapkan(proyek));
+            await Simpan("senja");
+            model.UpdateProject(PaletProyek.Laguna.Terapkan(proyek) with { ThemeMode = ThemeMode.Auto });
             model.Settings.Set(SettingKey.Appearance, AppAppearance.Dark);
             await Task.Delay(2200);
             await Simpan("gelap");
-            var proyek = model.Projects.First();
-            model.UpdateProject(proyek with { ThemeColors = ThemeEditor.JaringMerah.ToList(), ThemeMode = ThemeMode.Dark, ThemeIntensity = 76 });
+            model.UpdateProject(PaletProyek.Jaring.Terapkan(proyek));
             await Simpan("jaring");
         }
         catch (Exception galat)

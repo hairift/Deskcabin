@@ -552,7 +552,8 @@ public sealed class SettingsWindow : Window
         var current = Settings.Choice(SettingKey.Accent, AccentChoice.System);
         foreach (var choice in Enum.GetValues<AccentChoice>())
         {
-            var color = choice.Hex() is { } hex ? Ui.Hex(hex) : Accent.SystemColor;
+            var color = choice == AccentChoice.Pinus && Ui.IsDark ? Ui.Hex("#A5C7AC")
+                : choice.Hex() is { } hex ? Ui.Hex(hex) : Accent.SystemColor;
             var dot = new Border
             {
                 Width = 24,

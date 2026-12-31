@@ -295,7 +295,7 @@ public static class Palette
     {
         "indigo" => "#5856D6",
         "blue" => "#0078D4",
-        "teal" => "#00B7C3",
+        "teal" => "#387C72",
         "green" => "#10893E",
         "yellow" => "#FFB900",
         "orange" => "#F7630C",

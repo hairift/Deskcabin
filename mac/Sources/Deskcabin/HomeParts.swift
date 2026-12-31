@@ -309,7 +309,7 @@ struct HomeField<S: InsettableShape>: ViewModifier {
     let color: Color
     let shape: S
     @Environment(\.self) private var environment
-    @AppStorage(SettingKey.interfaceStyle) private var interfaceStyle: SurfaceStyle = .glass
+    @AppStorage(SettingKey.interfaceStyle) private var interfaceStyle: SurfaceStyle = .solid
 
     func body(content: Content) -> some View {
         let field = FieldColor(color, in: environment)

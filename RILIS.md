@@ -1,19 +1,30 @@
-# Deskcabin 1.0.0
+# Deskcabin 1.1.0
 
-Rilis perdana Deskcabin karya Muhammad Arif Triyana. Kelola tugas pribadi di komputer sendiri tanpa perlu mendaftar akun. Aplikasi dapat dipakai tanpa koneksi internet. Konektor jaringan bersifat opsional.
+Versi ini memperbarui tampilan papan, bilah sisi, dan perpindahan antara mode terang dan gelap. Data proyek tetap berada di komputer Anda.
+
+## Perubahan tampilan
+
+- Logo baru memadukan huruf D dan dua kolom papan tugas. Ikon memakai bidang datar agar mudah dibaca pada ukuran kecil.
+- Laguna memakai hijau sage dan pinus. Senja memakai warna tanah liat, sedangkan Jaring Merah memadukan arang dan merah bata dengan Miles Morales yang berayun pada seutas jaring.
+- Peralihan mode terang dan gelap memakai sapuan tinta dari kanan atas. Aktifkan pengurangan gerakan pada sistem bila ingin beralih tanpa animasi.
+- Panduan Indonesia dan galeri aplikasi memakai judul teks tanpa emoji dekoratif.
+
+## Memperbarui dari versi 1.0.0
+
+Ekspor data beserta lampiran, tutup aplikasi, lalu pasang paket baru. Di Windows ekstrak ke folder baru agar DLL lama tidak tertinggal. Jika proyek lama masih memakai warna sebelumnya, buka editor tema proyek dan pilih kembali palet yang Anda inginkan.
 
 ## Pilih berkas sesuai komputer
 
 | Sistem | Paket | Cara membuka |
 |---|---|---|
-| Windows 10 versi 2004 ke atas atau Windows 11, Intel/AMD | [ZIP x64](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin-windows-x64.zip) | Ekstrak seluruh isi dan jalankan `Deskcabin.exe`. |
-| Windows dengan prosesor ARM64 | [ZIP ARM64](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin-windows-arm64.zip) | Ekstrak seluruh isi dan jalankan `Deskcabin.exe`. |
-| macOS 15 atau lebih baru, Apple Silicon | [DMG](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin.dmg) | Buka DMG lalu seret Deskcabin ke Applications. |
-| Linux x86_64 dengan GTK 4.12+, disarankan Ubuntu 24.04 | [TAR.GZ](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin-linux-x86_64.tar.gz) | Ekstrak lalu jalankan `cd Deskcabin && ./install.sh` tanpa sudo. |
+| Windows 10 versi 2004 ke atas atau Windows 11, Intel/AMD | [ZIP x64](https://github.com/hairift/Deskcabin/releases/download/v1.1.0/Deskcabin-windows-x64.zip) | Ekstrak seluruh isi dan jalankan `Deskcabin.exe`. |
+| Windows dengan prosesor ARM64 | [ZIP ARM64](https://github.com/hairift/Deskcabin/releases/download/v1.1.0/Deskcabin-windows-arm64.zip) | Ekstrak seluruh isi dan jalankan `Deskcabin.exe`. |
+| macOS 15 atau lebih baru, Apple Silicon | [DMG](https://github.com/hairift/Deskcabin/releases/download/v1.1.0/Deskcabin.dmg) | Buka DMG lalu seret Deskcabin ke Applications. |
+| Linux x86_64 dengan GTK 4.12+, disarankan Ubuntu 24.04 | [TAR.GZ](https://github.com/hairift/Deskcabin/releases/download/v1.1.0/Deskcabin-linux-x86_64.tar.gz) | Ekstrak lalu jalankan `cd Deskcabin && ./install.sh` tanpa sudo. |
 
 **Source code** berisi sumber untuk pengembang. Jika hanya ingin memakai aplikasi, pilih salah satu paket di atas.
 
-## Yang tersedia
+## Fitur aplikasi
 
 - **Ruang kerja pribadi.** Papan Kanban dan daftar, modul, prioritas, tenggat, label, pencarian lintas proyek serta arsip.
 - **Catatan pekerjaan.** Tautkan tugas, tulis catatan Markdown, lampirkan berkas hingga 100 MB per berkas, catat waktu dan telusuri riwayat perubahan.
@@ -22,18 +33,14 @@ Rilis perdana Deskcabin karya Muhammad Arif Triyana. Kelola tugas pribadi di kom
 - **Integrasi.** Gunakan Git, perintah `deskcabin`, server MCP dan konektor opsional. Cakupan antarmuka bervariasi menurut platform.
 - **Data.** Ekspor JSON per proyek atau seluruh basis data. Simpan folder lampiran bersama cadangan. Saat mengimpor, pilih penggabungan untuk mempertahankan data lain.
 
+## Konektor opsional
+
+[Unduh paket konektor](https://github.com/hairift/Deskcabin/releases/download/v1.1.0/Deskcabin-konektor.zip) untuk mengimpor baris berkas sebagai tugas atau mencoba sinkronisasi S3. Baca CONNECTORS.md sebelum mengaktifkan contoh. Keduanya membutuhkan Python 3.9+ dan CLI Deskcabin.
+
 ## Verifikasi dan batasan
 
-Unduh [SHA256SUMS.txt](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/SHA256SUMS.txt) bersama paket. Cocokkan nilai berkas dengan keluaran `Get-FileHash .\Deskcabin-windows-x64.zip` di PowerShell, `shasum -a 256 Deskcabin.dmg` di macOS atau `sha256sum Deskcabin-linux-x86_64.tar.gz` di Linux.
+Unduh [SHA256SUMS.txt](https://github.com/hairift/Deskcabin/releases/download/v1.1.0/SHA256SUMS.txt) bersama paket. Cocokkan nilai berkas dengan keluaran `Get-FileHash .\Deskcabin-windows-x64.zip` di PowerShell, `shasum -a 256 Deskcabin.dmg` di macOS atau `sha256sum Deskcabin-linux-x86_64.tar.gz` di Linux.
 
 Paket Windows belum ditandatangani dengan sertifikat penerbit. Paket macOS memakai tanda tangan ad hoc dan belum dinotarisasi Apple. Sistem bisa menampilkan peringatan saat aplikasi dibuka. Periksa asal berkas dan checksum. Hentikan instalasi jika hasilnya berbeda. Build otomatis tidak mencakup semua interaksi pada perangkat fisik.
 
 [Mulai menggunakan Deskcabin](https://github.com/hairift/Deskcabin#readme) · [Cakupan 150 fitur](https://github.com/hairift/Deskcabin/blob/main/panduan/FITUR.md) · [Laporkan masalah](https://github.com/hairift/Deskcabin/issues) · [Lisensi GPLv3](https://github.com/hairift/Deskcabin/blob/main/LICENSE)
-
-## Contoh konektor opsional
-
-[Unduh Deskcabin-konektor.zip](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin-konektor.zip) untuk mengimpor baris berkas sebagai tugas atau mencoba sinkronisasi S3 dengan data uji. Paket ini memerlukan Python 3.9+ dan CLI Deskcabin. Ekstrak ZIP lalu baca **CONNECTORS.md** sebelum mengaktifkan konektor.
-
-Paket tambahan dibuat dari [pembaruan b70c783](https://github.com/hairift/Deskcabin/commit/b70c783) setelah tag aplikasi. Gunakan versi ini untuk memperoleh perbaikan UTF-8 dan pelaporan galat di Windows. Kedua contoh terpisah dari aplikasi desktop dan tidak dijalankan otomatis. Uji S3 menggunakan server tiruan lokal.
-
-SHA-256 khusus paket konektor adalah **69edd1c6cec3ae933c9d7704a2e53965a9d4518150fef2d5eab58704689af668**.

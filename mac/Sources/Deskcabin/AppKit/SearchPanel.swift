@@ -329,7 +329,7 @@ final class SearchPanel: NSPanel {
 /// The card's surface. Liquid Glass sees only its own window, and in this transparent one it came out a flat
 /// gray, so the blur of what lies behind the window stands in for it. Solid stays solid.
 struct SearchPanelSurface: ViewModifier {
-    @AppStorage(SettingKey.interfaceStyle) private var style: SurfaceStyle = .glass
+    @AppStorage(SettingKey.interfaceStyle) private var style: SurfaceStyle = .solid
     static let cornerRadius: CGFloat = 18
 
     func body(content: Content) -> some View {

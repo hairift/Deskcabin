@@ -28,6 +28,14 @@ public sealed class BoardView
     private const int CardWindowBatch = 20;
 
     private readonly MainWindow shell;
+    // Nama kolom bawaan mengikuti bahasa antarmuka. Nama pilihan pengguna tetap utuh.
+    private static string JudulKolom(Lane kolom) => (kolom.Status, kolom.Name) switch
+    {
+        (TaskStatus.Backlog, "Backlog") or (TaskStatus.Todo, "To Do") or
+        (TaskStatus.Doing, "In Progress") or (TaskStatus.Done, "Done") => kolom.Status.Title(),
+        _ => kolom.Name,
+    };
+
     private readonly Grid root = new() { Background = Ui.Solid(Microsoft.UI.Colors.Transparent) };
     private readonly ScrollViewer scroll = new()
     {
@@ -662,7 +670,7 @@ public sealed class BoardView
 
         var label = new TextBlock
         {
-            Text = lane.Name,
+            Text = JudulKolom(lane),
             FontSize = 14,
             FontWeight = FontWeights.SemiBold,
             Foreground = Ui.TextSecondary,
@@ -949,7 +957,7 @@ public sealed class BoardView
             {
                 Content = Ui.Row(8,
                     Parts.StatusIcon(lane.Status),
-                    Ui.Text(lane.Name, 14, FontWeights.SemiBold),
+                    Ui.Text(JudulKolom(lane), 14, FontWeights.SemiBold),
                     badge),
                 Background = Ui.Transparent,
                 BorderThickness = new Thickness(0),
@@ -969,7 +977,7 @@ public sealed class BoardView
         }
         var header = Ui.Columns("auto,auto,auto,*,auto,auto",
             Parts.StatusIcon(lane.Status).Margin(0, 0, 8, 0),
-            Ui.Text(lane.Name, 14, FontWeights.SemiBold).Margin(0, 0, 8, 0),
+            Ui.Text(JudulKolom(lane), 14, FontWeights.SemiBold).Margin(0, 0, 8, 0),
             badge, null, add, more);
         header.Margin = new Thickness(12, 8, 6, 6);
         if (Model.IsFirstBoard)

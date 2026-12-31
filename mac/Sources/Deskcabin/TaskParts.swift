@@ -73,7 +73,7 @@ struct TaskCard: View {
     @AppStorage(SettingKey.showDueDate) private var showsDueDate = true
     @AppStorage(SettingKey.showLabels) private var showsLabels = true
     @AppStorage(SettingKey.showModule) private var showsModule = true
-    @AppStorage(SettingKey.cardStyle) private var style: SurfaceStyle = .glass
+    @AppStorage(SettingKey.cardStyle) private var style: SurfaceStyle = .solid
     @ViewState private var isHovered = false
 
     private var compositesGlassContent: Bool {
@@ -274,7 +274,7 @@ struct NewTaskField: View {
             .background {
                 if cardStyle {
                     RoundedRectangle(cornerRadius: Board.cardCorner, style: .continuous)
-                        .fill(Color(nsColor: .controlBackgroundColor))
+                        .fill(WarnaKabin.kartu)
                 }
             }
             .overlay {
@@ -305,8 +305,7 @@ private struct CardSurface: ViewModifier {
             content
                 .background(
                     shape
-                        .fill(Color(nsColor: .controlBackgroundColor))
-                        .shadow(color: .black.opacity(isHovered ? 0.10 : 0.04), radius: isHovered ? 4 : 1, y: 1)
+                        .fill(WarnaKabin.kartu)
                 )
                 .overlay(
                     shape.strokeBorder(

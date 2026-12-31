@@ -13,7 +13,6 @@ namespace Deskcabin.App;
 
 public static class ThemeEditor
 {
-    internal static readonly string[] JaringMerah = { "#CE1737", "#142345", "#1650A6" };
     private const double FieldWidth = 244;
     private const double FieldHeight = 184;
 
@@ -661,20 +660,16 @@ public static class ThemeEditor
         // Palet mengganti ketiga titik sekaligus. Pengguna tetap bisa menyunting tiap warna.
         var palet = Ui.Row(4);
         palet.HorizontalAlignment = HorizontalAlignment.Center;
-        foreach (var (nama, mode, warna) in new[]
+        foreach (var pilihan in PaletProyek.Semua)
         {
-            ("Laguna", ThemeMode.Light, new[] { "#03897F", "#72D8CA", "#FFE6AA" }),
-            ("Senja", ThemeMode.Auto, new[] { "#FA774D", "#FFBD78", "#A35B9A" }),
-            ("Jaring Merah", ThemeMode.Dark, JaringMerah),
-        })
-        {
+            var warna = pilihan.Warna;
             var contoh = Ui.Row(0);
             contoh.HorizontalAlignment = HorizontalAlignment.Center;
             foreach (var kode in warna)
                 contoh.Children.Add(new Border { Width = 19, Height = 5, Background = Ui.HexBrush(kode) });
             var tombol = new Button
             {
-                Content = Ui.Column(4, contoh, Ui.Text(nama, 11).Center()),
+                Content = Ui.Column(4, contoh, Ui.Text(pilihan.Nama, 11).Center()),
                 Width = 80, Padding = new Thickness(2, 6, 2, 6), CornerRadius = new CornerRadius(8),
             };
             tombol.Click += (_, _) =>
@@ -682,8 +677,8 @@ public static class ThemeEditor
                 handles.Clear();
                 handles.AddRange(warna.Select(kode => Hsb.FromHex(kode)!.Value));
                 selected = 0;
-                draft.ThemeMode = mode;
-                draft.ThemeIntensity = 76;
+                draft = pilihan.Terapkan(draft);
+                syncGrainVisual?.Invoke();
                 syncIntensityVisual?.Invoke();
                 RenderModes();
                 RenderHandles();

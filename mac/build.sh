@@ -16,7 +16,7 @@ root=${here:h}
 cd "$here"
 
 name=Deskcabin
-version=${VERSION:-1.0.0}
+version=${VERSION:-1.1.0}
 config=release
 [[ " $* " == *" --debug "* ]] && config=debug
 scratch="$HOME/Library/Developer/$name/build"
@@ -125,6 +125,7 @@ cp "$icon" "$app/Contents/Resources/AppIcon.icns"
 cp -R Resources/TilePictures "$app/Contents/Resources/"
 cp -R Resources/*.lproj "$app/Contents/Resources/"
 cp "$DESKCABIN_ICON_DIR"/columns-*.png "$root/LICENSE" "$root/MIT.txt" "$root/HAK-CIPTA.txt" "$app/Contents/Resources/"
+cp "$root/site/miles.png" "$app/Contents/Resources/"
 if [[ -f "$root/site/maskot.png" ]]; then
   cp "$root/site/maskot.png" "$app/Contents/Resources/"
 fi

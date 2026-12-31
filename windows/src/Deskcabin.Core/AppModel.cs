@@ -1048,8 +1048,8 @@ public sealed class AppModel : INotifyPropertyChanged
     {
         ProjectDraft = new Project
         {
-            Id = DraftId, Icon = "folder", Color = Palette.Tokens[Projects.Count % Palette.Tokens.Length],
-            ThemeMode = ThemeMode.Auto, ThemeIntensity = 50, ThemeGrain = defaultProjectGrain,
+            Id = DraftId, Icon = "folder", Color = PaletProyek.Laguna.Warna[0],
+            ThemeColors = PaletProyek.Laguna.Warna.ToList(), ThemeMode = ThemeMode.Auto, ThemeIntensity = 76, ThemeGrain = defaultProjectGrain,
         };
         DraftKeyEdited = false;
     }

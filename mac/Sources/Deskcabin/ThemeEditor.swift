@@ -48,12 +48,17 @@ struct ThemeEditor: View {
                         selected = 0
                         handles = palet.warna
                         draft.themeIntensity = 76
+                        draft.themeGrain = 0
                         draft.themeMode = palet.mode
                     } label: {
                         VStack(spacing: 5) {
-                            LinearGradient(colors: palet.warna.map(\.color), startPoint: .leading, endPoint: .trailing)
-                                .frame(height: 16)
-                                .clipShape(RoundedRectangle(cornerRadius: 5))
+                            HStack(spacing: 0) {
+                                ForEach(palet.warna, id: \.hex) { warna in
+                                    warna.color
+                                }
+                            }
+                            .frame(height: 16)
+                            .clipShape(RoundedRectangle(cornerRadius: 4))
                             Text(verbatim: palet.nama).font(.caption.weight(.semibold))
                         }
                         .padding(4)
@@ -129,17 +134,21 @@ struct ThemeEditor: View {
 }
 
 /// Nilai ini langsung tersimpan di data proyek, termasuk saat diekspor.
-private struct PaletKabin {
+struct PaletKabin {
     let nama: String
     let kode: [String]
     let mode: ThemeMode
     var warna: [HSB] { kode.compactMap(HSB.init(hex:)) }
 
-    static let semua = [
-        PaletKabin(nama: "Laguna", kode: ["#03897F", "#72D8CA", "#FFE6AA"], mode: .light),
-        PaletKabin(nama: "Senja", kode: ["#FA774D", "#FFBD78", "#A35B9A"], mode: .auto),
-        PaletKabin(nama: "Jaring Merah", kode: ["#CE1737", "#142345", "#1650A6"], mode: .dark)
-    ]
+    static let laguna = PaletKabin(nama: "Laguna", kode: ["#DCE6DF", "#89A99B", "#315C50"], mode: .light)
+    static let senja = PaletKabin(nama: "Senja", kode: ["#ECE0D6", "#C08C6B", "#814D3C"], mode: .auto)
+    static let jaring = PaletKabin(nama: "Jaring Merah", kode: ["#272631", "#713C49", "#B9535B"], mode: .dark)
+    static let semua = [laguna, senja, jaring]
+
+    static func cocok(_ proyek: Project) -> PaletKabin? {
+        let kode = proyek.themeColors.map { $0.uppercased() }
+        return semua.first { $0.kode == kode }
+    }
 }
 
 private struct ModePicker: View {

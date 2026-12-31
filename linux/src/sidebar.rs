@@ -9,6 +9,12 @@ use crate::l10n::tr;
 use crate::ui::{self, Glyph};
 use crate::{A, Filter, View, dialogs};
 
+thread_local! {
+    static ILUSTRASI: Option<gtk::gdk::Texture> = gtk::gdk::Texture::from_bytes(
+        &gtk::glib::Bytes::from_static(include_bytes!("../../site/miles.png"))
+    ).ok();
+}
+
 fn row(icon: &impl IsA<gtk::Widget>, text: &str, trailing: &str, selected: bool, f: impl Fn() + 'static) -> gtk::Box {
     let row = ui::tab_stop(gtk::Orientation::Horizontal, 10);
     row.add_css_class("ob-row");
@@ -54,7 +60,8 @@ pub fn build(app: &A) {
         None => brand.append(&ui::icon("kanban")),
     }
     brand.append(&ui::lbl("Deskcabin", "brand"));
-    if s.projects.iter().any(|p| p.id == s.pid && p.theme_colors == crate::pickers::JARING_MERAH) {
+    let tema_jaring = s.projects.iter().any(|p| p.id == s.pid && crate::pickers::jaring_merah(&p.theme_colors));
+    if tema_jaring {
         brand.append(&ui::spacer());
         brand.append(&jaring());
     }
@@ -204,6 +211,20 @@ pub fn build(app: &A) {
         .child(&list)
         .build();
     bar.append(&scroller);
+    // Gambar statis menempati ruang sendiri. Daftar di atasnya tetap dapat digulir.
+    if tema_jaring && s.ruang_ilustrasi {
+        ILUSTRASI.with(|gambar| {
+            if let Some(tekstur) = gambar {
+                let miles = gtk::Image::from_paintable(Some(tekstur));
+                miles.set_size_request(134, 156);
+                miles.set_pixel_size(156);
+                miles.set_can_target(false);
+                miles.set_halign(gtk::Align::Center);
+                miles.set_margin_bottom(8);
+                bar.append(&miles);
+            }
+        });
+    }
 
     // Pintasan tema di sisi bawah, terpisah dari pemilih proyek.
     let bottom = ui::hbox(4);

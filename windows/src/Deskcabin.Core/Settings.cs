@@ -111,7 +111,7 @@ public sealed class AppSettings
     {
         [SettingKey.Appearance] = "system",
         [SettingKey.AppLanguage] = L10n.SystemTag,
-        [SettingKey.Accent] = "teal",
+        [SettingKey.Accent] = "pinus",
         [SettingKey.TintedOverlays] = false,
         [SettingKey.AppIcon] = "kabin",
         [SettingKey.AppIconLook] = "light",
@@ -140,7 +140,7 @@ public sealed class AppSettings
         [SettingKey.SidebarWidth] = Sidebar.DefaultWidth,
         [SettingKey.FoldedSidebarSections] = "",
         [SettingKey.SidebarAutoHides] = true,
-        [SettingKey.CardStyle] = "glass",
+        [SettingKey.CardStyle] = "solid",
         [SettingKey.PageFrame] = true,
         [SettingKey.PageFrameWidth] = PageFrame.DefaultWidth,
         [SettingKey.PageCornerRadius] = PageFrame.DefaultCornerRadius,
@@ -331,7 +331,7 @@ public sealed class AppSettings
 
 public enum AppAppearance { System, Light, Dark }
 
-public enum AccentChoice { System, Indigo, Blue, Purple, Pink, Red, Orange, Green, Teal, Graphite }
+public enum AccentChoice { System, Pinus, Indigo, Blue, Purple, Pink, Red, Orange, Green, Teal, Graphite }
 
 public enum CardDensity { Comfortable, Compact }
 
@@ -381,12 +381,14 @@ public static class SettingTitles
     public static string Title(this AccentChoice value) => value switch
     {
         AccentChoice.System => L10n.Get("Opt_Accent_System"),
+        AccentChoice.Pinus => "Pinus",
         AccentChoice.Graphite => L10n.Get("Color_Graphite"),
         _ => Palette.Title(SettingsRaw(value)),
     };
     public static string? Hex(this AccentChoice value) => value switch
     {
         AccentChoice.System => null,
+        AccentChoice.Pinus => "#285847",
         AccentChoice.Graphite => "#69797E",
         _ => Palette.Hex(SettingsRaw(value)),
     };

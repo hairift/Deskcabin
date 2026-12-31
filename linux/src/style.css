@@ -1,5 +1,5 @@
 /* Colors come from named colors that ui::stylesheet writes in front of this file. Classes carry an ob- prefix: desktop themes style .card, .sidebar, .title. */
-window, popover { font-family: "Inter Variable", Inter, sans-serif; }
+window, popover { font-family: sans-serif; }
 window.ob-ob { color: @page_fg; font-size: 13px; }
 .dc-ruang { background: linear-gradient(135deg, @win_a, @win_b, @win_c); color: @page_fg; font-size: 13px; }
 window.ob-dialog-ob { background: @page_bg; color: @page_fg; font-size: 13px; }
@@ -8,15 +8,16 @@ popover > contents, popover > arrow { background-color: @card_bg; color: @page_f
 
 .ob-sidebar, .ob-panel { color: @sb_fg; }
 .ob-sidebar { padding: 4px 10px 8px 10px; }
-.ob-brand { font-weight: 800; font-size: 19px; letter-spacing: -0.5px; }
+.ob-brand { font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
 .ob-row { padding: 8px 10px; border-radius: 8px; }
 .ob-row:hover { background: alpha(currentColor, 0.08); }
 .ob-row.ob-sel { background: alpha(currentColor, 0.11); font-weight: 700; }
-.ob-section { font-size: 11px; font-weight: 600; opacity: 0.6; padding: 12px 10px 4px 10px; }
-.ob-dim { opacity: 0.6; }
+.ob-section { font-size: 11px; font-weight: 600; opacity: 0.84; padding: 12px 10px 4px 10px; }
+.ob-dim { color: @redup; }
+.ob-sidebar .ob-dim, .ob-panel .ob-dim { color: @redup_sisi; }
 .ob-small { font-size: 11px; }
 
-.ob-page { background: linear-gradient(135deg, @page_a, @page_bg, @page_c); color: @page_fg; border-radius: 12px; margin: 8px 8px 8px 0; }
+.ob-page { background: linear-gradient(135deg, @page_a, @page_bg, @page_c); color: @page_fg; border-radius: 8px; margin: 8px 8px 8px 0; }
 .ob-page:dir(rtl) { margin: 8px 0 8px 8px; }
 .ob-page.ob-full { margin: 8px; }
 .ob-page-head { padding: 12px 18px; border-bottom: 1px solid @border; }
@@ -26,16 +27,16 @@ popover > contents, popover > arrow { background-color: @card_bg; color: @page_f
 .ob-count { background: alpha(currentColor, 0.1); border-radius: 9px; padding: 0 7px; font-size: 11px; font-weight: 600; }
 .ob-sep { border-bottom: 1px solid @border; }
 
-.ob-lane { background: @lane_bg; border-radius: 16px; padding: 10px; }
+.ob-lane { background: @lane_bg; border-radius: 8px; padding: 10px; }
 .ob-lane.ob-drop { background: alpha(@accent, 0.14); }
-.ob-card { background: @card_bg; border-radius: 12px; box-shadow: 0 2px 4px rgba(15,42,50,0.05); padding: 10px 12px; border: 1px solid @border; }
+.ob-card { background: @card_bg; border-radius: 7px; padding: 10px 12px; border: 1px solid @border; }
 /* Liquid Glass cards (the Mac default): the lane and theme show through; chips stay readable on top. */
 .ob-glass .ob-card { background: alpha(white, 0.03); border-color: transparent; }
 .ob-glass .ob-card .ob-chip { background: alpha(white, 0.8); border-color: alpha(white, 0.9); color: #1D1D1F; }
 .ob-card.ob-sel { border: 2px solid @accent; padding: 9px 11px; }
 .ob-card.ob-done .ob-card-title { opacity: 0.55; }
 .ob-card-title { font-weight: 600; font-size: 14px; }
-.ob-block { background: @card_bg; border-radius: 12px; padding: 16px 18px; }
+.ob-block { background: @card_bg; border-radius: 8px; padding: 16px 18px; }
 .ob-inner { background: @lane_bg; border-radius: 10px; padding: 12px 14px; }
 .ob-lrow { padding: 8px 4px; border-bottom: 1px solid @border; }
 .ob-lrow:hover, .ob-lrow.ob-sel { background: alpha(currentColor, 0.06); }
@@ -55,7 +56,7 @@ button.ob-pill {
 }
 button.ob-pill:hover { background: alpha(currentColor, 0.16); }
 button.ob-pill.ob-on { background: alpha(currentColor, 0.22); }
-button.ob-primary, button.ob-primary:hover { background: @accent; color: white; }
+button.ob-primary, button.ob-primary:hover { background: @accent; color: @teks_aksen; }
 button.ob-menu-item { padding: 5px 10px; }
 button.ob-menu-item > label { font-weight: 400; }
 
@@ -116,7 +117,7 @@ checkbutton > check:not(:checked) { background: alpha(currentColor, 0.1); border
   background: none; border: none; box-shadow: none; border-radius: 9999px; min-height: 22px; padding: 0 10px;
   color: inherit; font-weight: 500;
 }
-.ob-tabs > button.ob-on { background: @accent; color: white; }
+.ob-tabs > button.ob-on { background: @accent; color: @teks_aksen; }
 button.ob-round { border-radius: 9999px; padding: 5px; background: alpha(currentColor, 0.1); }
 gridview.ob-grid { background: none; color: inherit; }
 gridview.ob-grid > child { padding: 0; margin: 1px; min-width: 30px; min-height: 30px; border-radius: 7px; background: none; }
@@ -137,13 +138,13 @@ button.ob-bare:disabled { opacity: 0.3; }
 /* Warna ikon tetap terbaca di atas palet proyek yang terang maupun gelap. */
 .dc-proyek { padding: 3px 0; }
 .dc-proyek button.dc-aktif { background: alpha(currentColor, 0.14); }
-.ob-row.dc-baru { background: #0c625e; color: white; font-weight: 600; margin: 12px 0 4px; padding: 10px; }
-.ob-row.dc-baru:hover { background: #084b4b; }
-.dc-baru .ob-dim { opacity: 0.85; }
-.dc-baru drawingarea { color: #ffc588; }
+.ob-row.dc-baru { background: @accent; color: @teks_aksen; font-weight: 600; margin: 12px 0 4px; padding: 10px; }
+.ob-row.dc-baru:hover { background: shade(@accent, 0.94); }
+.ob-sidebar .dc-baru .ob-dim { color: @teks_aksen; opacity: 0.9; }
+.dc-baru drawingarea { color: @teks_aksen; }
 .dc-home, .dc-grid, .dc-layers, .dc-cube, .dc-tag { padding: 5px; border-radius: 8px; }
-.dc-home { background: #ffdfbd; color: #954512; }
-.dc-grid { background: #d8e6ff; color: #244f9d; }
-.dc-layers { background: #c6f5e8; color: #086760; }
-.dc-cube { background: #ece0ff; color: #693b9d; }
-.dc-tag { background: #ffdce4; color: #a52b53; }
+.dc-home { background: #EEE2D0; color: #954512; }
+.dc-grid { background: #D9E4EA; color: #244f9d; }
+.dc-layers { background: #C4DACE; color: #285847; }
+.dc-cube { background: #E7E0EA; color: #693b9d; }
+.dc-tag { background: #EFD9D7; color: #a52b53; }
