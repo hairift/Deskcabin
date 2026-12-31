@@ -12,9 +12,10 @@ use gtk4 as gtk;
 
 use crate::icons;
 
-pub const JARING_MERAH: [&str; 3] = ["#CE1737", "#142345", "#1650A6"];
 use crate::l10n::{self, tr};
 use crate::ui::{self, Glyph, Hsb, Rgb};
+
+pub const JARING_MERAH: [&str; 3] = ["#CE1737", "#142345", "#1650A6"];
 
 /// A popover beside `anchor`. Its parent is the window's content, not the anchor: the page under it
 /// is rebuilt after each change, and the popover has to outlive that.

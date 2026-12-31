@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deskcabin mengatur tugas, catatan, dan tenggat di komputer Anda. Aplikasi sumber terbuka untuk Windows, macOS, dan Linux.">
+  <meta name="author" content="Muhammad Arif Triyana">
+  <meta property="og:image" content="https://hairift.github.io/Deskcabin/logo.png">
+  <title>Deskcabin — Pengelola proyek pribadi</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="tema.js" defer></script>
+</head>
+<body id="atas">
+  <svg class="simbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="panah" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="keluar" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="kilau" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0C23 15 25 17 40 20Q23 22 20 40Q18 23 0 20Q18 17 20 0"/></symbol>
+  </svg>
+  <header>
+    <a class="merek" href="#atas"><img src="logo.png" width="40" height="40" alt="">Deskcabin</a>
+    <nav aria-label="Utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#unduh">Unduh</a>
+      <a href="https://github.com/hairift/Deskcabin#readme">Panduan<svg aria-hidden="true"><use href="#keluar"/></svg></a>
+    </nav>
+    <button id="tema" type="button" aria-label="Aktifkan tema gelap" hidden>
+      <svg class="bulan" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9.1 9.1 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg>
+      <svg class="matahari" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+  <main>
+    <section class="salam" aria-labelledby="judul">
+      <div>
+        <a class="versi" href="https://github.com/hairift/Deskcabin/releases/tag/v1.0.0">Deskcabin v1.0.0 <svg aria-hidden="true"><use href="#keluar"/></svg></a>
+        <h1 id="judul">Proyek rapi.<br><em>Pikiran lega.</em></h1>
+        <p>Atur tugas, catatan, dan tenggat di satu tempat. Semuanya tersimpan di komputer Anda dan bisa dibuka tanpa internet.</p>
+        <div class="aksi">
+          <a class="utama" href="#unduh"><svg aria-hidden="true"><use href="#panah"/></svg>Unduh gratis</a>
+          <a href="https://github.com/hairift/Deskcabin">Lihat di GitHub <svg aria-hidden="true"><use href="#keluar"/></svg></a>
+        </div>
+      </div>
+      <div class="ilustrasi">
+        <svg aria-hidden="true"><use href="#kilau"/></svg>
+        <svg aria-hidden="true"><use href="#kilau"/></svg>
+        <svg aria-hidden="true"><use href="#kilau"/></svg>
+        <img src="maskot.png" width="1225" height="1284" alt="Platipus Deskcabin melambaikan tangan sambil membawa daftar tugas">
+      </div>
+    </section>
+    <figure>
+      <a href="galeri/papan.png" aria-label="Perbesar tampilan papan Kanban">
+        <img src="galeri/papan.png" alt="Papan Kanban di Deskcabin dengan tugas yang dikelompokkan menurut status">
+      </a>
+    </figure>
+    <section id="fitur" aria-labelledby="judul-fitur">
+      <h2 id="judul-fitur">Dari ide sampai selesai.</h2>
+      <div class="fitur">
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M7 8v8m5-8v5m5-5v2"/></svg>
+          <h3>Satu papan per proyek</h3>
+          <p>Seret kartu antar­kolom atau beralih ke daftar. Gunakan label dan modul untuk mengelompokkan tugas yang berkaitan.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-7 8 2 2 4-4"/></svg>
+          <h3>Agenda lintas proyek</h3>
+          <p>Lihat tenggat minggu ini di Beranda. Saat ingin berkonsentrasi, buka mode Fokus dan pilih tugas berikutnya.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5v5h5M9 12h6m-6 4h4"/></svg>
+          <h3>Catatan dan riwayat</h3>
+          <p>Tulis catatan Markdown, lampirkan berkas, dan tautkan komit Git. Lihat riwayat untuk menelusuri perubahan tugas.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 0-9 9c4 0-2-7 4-7 3 0 5 0 5-2Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="15" cy="8" r="1"/></svg>
+          <h3>Warna pilihan Anda</h3>
+          <p>Bedakan proyek dengan palet Laguna, Senja, atau Jaring Merah. Sesuaikan warna dan pilih mode terang atau gelap.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></svg>
+          <h3>Data di perangkat sendiri</h3>
+          <p>Mulai tanpa akun. Cadangkan data SQLite setiap hari dan ekspor proyek sebagai JSON saat ingin pindah komputer.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+          <h3>Terminal dan agen AI</h3>
+          <p>Buat tugas lewat CLI atau hubungkan agen melalui MCP. Agen dapat mengambil tugas agar pekerjaan tidak tumpang tindih.</p>
+        </article>
+      </div>
+    </section>
+    <section id="unduh" aria-labelledby="judul-unduh">
+      <div>
+        <h2 id="judul-unduh">Unduh Deskcabin</h2>
+        <p>Versi 1.0.0 · Sumber terbuka · GPLv3</p>
+        <a href="https://github.com/hairift/Deskcabin/releases/latest">Catatan rilis dan panduan instalasi <svg aria-hidden="true"><use href="#keluar"/></svg></a>
+      </div>
+      <div class="paket">
+        <a href="https://github.com/hairift/Deskcabin/releases/latest/download/Deskcabin-windows-x64.zip">Windows <small>x64 · ZIP</small><svg aria-hidden="true"><use href="#panah"/></svg></a>
+        <a href="https://github.com/hairift/Deskcabin/releases/latest/download/Deskcabin-windows-arm64.zip">Windows <small>ARM64 · ZIP</small><svg aria-hidden="true"><use href="#panah"/></svg></a>
+        <a href="https://github.com/hairift/Deskcabin/releases/latest/download/Deskcabin.dmg">macOS <small>Apple Silicon · DMG</small><svg aria-hidden="true"><use href="#panah"/></svg></a>
+        <a href="https://github.com/hairift/Deskcabin/releases/latest/download/Deskcabin-linux-x86_64.tar.gz">Linux <small>x86_64 · TAR.GZ</small><svg aria-hidden="true"><use href="#panah"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="merek" href="#atas"><img src="logo.png" width="32" height="32" alt="">Deskcabin</a>
+    <span>© 2026 Muhammad Arif Triyana</span>
+    <a href="https://github.com/hairift/Deskcabin/blob/main/LICENSE">Lisensi GPLv3</a>
+    <a href="https://github.com/hairift/Deskcabin/issues">Laporkan masalah</a>
+  </footer>
+</body>
+</html>

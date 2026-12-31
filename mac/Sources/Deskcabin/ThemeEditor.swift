@@ -47,9 +47,8 @@ struct ThemeEditor: View {
                     Button {
                         selected = 0
                         handles = palet.warna
-                        draft.themeIntensity = palet.intensitas
+                        draft.themeIntensity = 76
                         draft.themeMode = palet.mode
-                        draft.themeGrain = 12
                     } label: {
                         VStack(spacing: 5) {
                             LinearGradient(colors: palet.warna.map(\.color), startPoint: .leading, endPoint: .trailing)
@@ -134,13 +133,12 @@ private struct PaletKabin {
     let nama: String
     let kode: [String]
     let mode: ThemeMode
-    let intensitas: Int64
     var warna: [HSB] { kode.compactMap(HSB.init(hex:)) }
 
     static let semua = [
-        PaletKabin(nama: "Laguna", kode: ["148C8A", "9CE5C7", "F8ECCA"], mode: .light, intensitas: 54),
-        PaletKabin(nama: "Senja", kode: ["F7C276", "FF8A71", "B886B8"], mode: .light, intensitas: 62),
-        PaletKabin(nama: "Jaring Merah", kode: ["B41439", "112544", "16509A"], mode: .dark, intensitas: 94)
+        PaletKabin(nama: "Laguna", kode: ["#03897F", "#72D8CA", "#FFE6AA"], mode: .light),
+        PaletKabin(nama: "Senja", kode: ["#FA774D", "#FFBD78", "#A35B9A"], mode: .auto),
+        PaletKabin(nama: "Jaring Merah", kode: ["#CE1737", "#142345", "#1650A6"], mode: .dark)
     ]
 }
 

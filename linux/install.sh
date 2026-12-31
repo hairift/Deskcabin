@@ -24,7 +24,7 @@ data="${XDG_DATA_HOME:-$HOME/.local/share}"
 id=io.github.hairift.Deskcabin
 
 install -Dm755 "$binary" "$bin/deskcabin"
-for nama in LICENSE MIT.txt; do
+for nama in LICENSE MIT.txt HAK-CIPTA.txt; do
   install -Dm644 "$lisensi/$nama" "$data/licenses/Deskcabin/$nama"
 done
 if [ -f ./fonts/Inter-LICENSE.txt ]; then

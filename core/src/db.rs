@@ -1023,7 +1023,7 @@ fn time_entry_from_row(row: &Row) -> rusqlite::Result<TimeEntry> {
 /// Time entries of one task or of all, newest first, the running timer among them.
 pub(crate) fn time_entries(conn: &Connection, task_id: Option<&str>) -> Result<Vec<TimeEntry>, CoreError> {
     let mut statement = conn.prepare_cached(&format!(
-        "SELECT {TIME_COLUMNS} FROM task_time_entry WHERE ?1 IS NULL OR task_id = ?1 ORDER BY started_at DESC, id"
+        "SELECT {TIME_COLUMNS} FROM task_time_entry WHERE ?1 IS NULL OR task_id = ?1 ORDER BY started_at DESC, ended_at IS NULL DESC, id"
     ))?;
     let rows = statement.query_map([task_id], time_entry_from_row)?;
     Ok(rows.collect::<Result<_, _>>()?)

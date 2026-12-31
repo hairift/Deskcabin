@@ -124,7 +124,7 @@ cp "$bin" "$app/Contents/MacOS/$name"
 cp "$icon" "$app/Contents/Resources/AppIcon.icns"
 cp -R Resources/TilePictures "$app/Contents/Resources/"
 cp -R Resources/*.lproj "$app/Contents/Resources/"
-cp "$DESKCABIN_ICON_DIR"/columns-*.png "$root/LICENSE" "$root/MIT.txt" "$app/Contents/Resources/"
+cp "$DESKCABIN_ICON_DIR"/columns-*.png "$root/LICENSE" "$root/MIT.txt" "$root/HAK-CIPTA.txt" "$app/Contents/Resources/"
 if [[ -f "$root/site/maskot.png" ]]; then
   cp "$root/site/maskot.png" "$app/Contents/Resources/"
 fi

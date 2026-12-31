@@ -45,6 +45,10 @@ public sealed class App : Application, IXamlMetadataProvider
         try
         {
             store = ProjectStore.Open(launch.StorePath);
+#if TEST_TOOLS
+            if (Galeri.Tujuan(launch) is not null) Galeri.Siapkan(store);
+            else
+#endif
             if (launch.Seed) SeedData.FillIfEmpty(store);
         }
         catch (Exception error) when (error is CoreException or DllNotFoundException or InvalidOperationException or IOException or UnauthorizedAccessException)
@@ -67,5 +71,8 @@ public sealed class App : Application, IXamlMetadataProvider
         window.Activate();
         recovery?.Close();
         Program.Log("window shown");
+#if TEST_TOOLS
+        if (Galeri.Tujuan(launch) is { } folder) _ = Galeri.Rekam(window, folder);
+#endif
     }
 }

@@ -357,4 +357,8 @@ pub const ID: &[(&str, &str)] = &[
     ("Vivid", "Cerah"),
     ("Pastel", "Pastel"),
     ("Neutral", "Netral"),
+    (
+        "Also copies your attached files to the Backups folder, so importing a backup brings back files you deleted. The copy of a deleted file is kept until the last backup that includes it is removed.",
+        "Lampiran juga disalin ke folder Backups sehingga Anda bisa memulihkan berkas yang terhapus dengan mengimpor cadangan. Salinan tetap tersimpan hingga cadangan terakhir yang memuatnya dihapus.",
+    ),
 ];

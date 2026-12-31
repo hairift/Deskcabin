@@ -120,6 +120,32 @@ jobs:
           name: Windows
           path: artifacts/Deskcabin-windows-*.zip
           if-no-files-found: error
+      - name: Uji tampilan pada data contoh
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: windows
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          dotnet publish src/Deskcabin.App -c Release -r win-x64 -p:Platform=x64 -p:TestTools=true -o ../dist/uji
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          foreach ($tema in "light") {
+            $folder = New-Item -ItemType Directory -Force "$env:TEMP/galeri-$tema"
+            $env:APP_STORE = "$folder/Deskcabin.sqlite"
+            $env:APP_SET = "language=id,appearance=$tema,launchPage=home"
+            $env:APP_SEED = "1"
+            $env:APP_SNAPSHOT = "$env:GITHUB_WORKSPACE/galeri/$tema"
+            New-Item -ItemType Directory -Force $env:APP_SNAPSHOT | Out-Null
+            $p = Start-Process ../dist/uji/Deskcabin.exe -WindowStyle Hidden -PassThru
+            if (!$p.WaitForExit(90000)) { Stop-Process -Id $p.Id }
+            Get-Content "$folder/app.log"
+            if (!(Test-Path "$env:APP_SNAPSHOT/papan.png")) { throw "Gambar papan gagal dibuat" }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch'
+        with:
+          name: Galeri
+          path: galeri/
+
   rilis:
     needs: [dmg, linux, windows]
     if: startsWith(github.ref, 'refs/tags/v')

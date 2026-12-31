@@ -17,15 +17,15 @@ deskcabin projects
 deskcabin repository WEB /absolute/path/to/repo
 deskcabin tasks WEB [--status doing] [--label Bug] [--module Launch] [--blocked] [--parent WEB-1] [--all] [--archived]
 [--agent claude] [--session working]
-deskcabin next [WEB] [--label Bug] [--module Launch] top open To Do item by priority, due date, and position
+deskcabin next [WEB] [--label Bug] [--module Launch]
 deskcabin show WEB-12
 deskcabin search "header bug" [--limit 20]
 deskcabin add WEB "Title" [--notes …] [--status todo] [--priority high] [--type bug]
 [--commit-id abc1234]
 [--due 2026-12-01] [--label Bug] [--label Design] [--module Launch] [--parent WEB-1] [--top]
 deskcabin label-add WEB "Perf" [--color orange]
-deskcabin module-add WEB "Checkout" [--description …] create a module in a project
-deskcabin label-edit WEB Bug [--name …] [--color …] rename or recolor a label
+deskcabin module-add WEB "Checkout" [--description …]
+deskcabin label-edit WEB Bug [--name …] [--color …]
 deskcabin module-edit WEB Launch [--name …] [--description …]
 deskcabin project-add "Mobile App" [--key APP] [--icon …] [--color teal]
 deskcabin project-edit WEB [--name …] [--key …] [--icon …] [--color …] [--notes …]
@@ -72,7 +72,7 @@ deskcabin batch < CALLS
 deskcabin connector list | show ID
 deskcabin connector add FOLDER [--yes]
 deskcabin connector set ID KEY [VALUE] [--project P] [--unset]
-deskcabin connector enable|disable ID [--project P] turn it, or its work for a project, on or off
+deskcabin connector enable|disable ID [--project P]
 deskcabin connector every ID 10m|"0 9 * * 1-5"|default
 deskcabin connector run ID [--check | --options NAME | --action ID [--input PATH]]
 deskcabin connector log ID | remove ID --yes

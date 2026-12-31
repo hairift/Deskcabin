@@ -11,7 +11,7 @@ fn batas(x: f64, lebar: f64, tinggi: f64, waktu: f64) -> f64 {
     let t = waktu * waktu * (3.0 - 2.0 * waktu);
     let fase = x * 0.038 + t * 9.0;
     let riak = fase.sin() + 0.49 * (fase * 2.7).sin() + 0.26 * (fase * 8.1).cos() + 0.13 * (fase * 17.1).sin();
-    tinggi * (2.0 * t + x / lebar - 2.0 + t * (1.0 - t) * 0.34 * riak)
+    tinggi * (3.0 * t + x / lebar - 2.0 + t * (1.0 - t) * 0.34 * riak)
 }
 
 pub fn sebarkan(lapisan: &gtk::Overlay) {
@@ -30,10 +30,11 @@ pub fn sebarkan(lapisan: &gtk::Overlay) {
     let Ok(konteks) = cairo::Context::new(&gambar) else { return };
     node.draw(&konteks);
     // Klik berulang menggantikan animasi sebelumnya.
-    if let Some(lama) = ruang.next_sibling() {
+    if let Some(lama) = ruang.next_sibling().filter(|w| w.has_css_class("dc-tinta")) {
         lapisan.remove_overlay(&lama);
     }
     let tinta = gtk::DrawingArea::new();
+    tinta.add_css_class("dc-tinta");
     tinta.set_can_target(false);
     let mulai = Instant::now();
     tinta.set_draw_func(move |_, cr, lebar, tinggi| {
