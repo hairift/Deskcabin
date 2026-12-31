@@ -1,9 +1,17 @@
 name: Periksa tampilan Linux dan macOS
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Sistem yang diuji
+        type: choice
+        options: [semua, mac, linux]
+        default: semua
 permissions:
   contents: read
 jobs:
   linux:
+    if: inputs.platform != 'mac'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -41,12 +49,14 @@ jobs:
           path: galeri/linux.png
           if-no-files-found: error
   mac:
+    if: inputs.platform != 'linux'
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Siapkan aplikasi dengan alat uji
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          export CARGO_PROFILE_RELEASE_OPT_LEVEL=0 CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
           SIGN_IDENTITY=- mac/build.sh --debug
       - name: Rekam papan dalam dua mode
         timeout-minutes: 3

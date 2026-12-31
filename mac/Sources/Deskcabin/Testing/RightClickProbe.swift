@@ -84,7 +84,8 @@ enum RightClickProbe {
         for control in [false, true] {
             let titles = await rightClick(window, at: point, control: control)
             let click = control ? "Control-click" : "right-click"
-            SnapshotRunner.check(titles == ["Delete Label…"], "LABELMENU \(click) -> \(titles ?? [])")
+            let hapusLabel = String(localized: "Delete Label…")
+            SnapshotRunner.check(titles == [hapusLabel], "LABELMENU \(click) -> \(titles ?? [])")
         }
     }
 
