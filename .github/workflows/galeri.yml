@@ -25,7 +25,7 @@ jobs:
           export DESKCABIN_STORE="$RUNNER_TEMP/contoh.sqlite"
           export XDG_CONFIG_HOME="$RUNNER_TEMP/konfigurasi"
           mkdir -p "$XDG_CONFIG_HOME/Deskcabin" galeri
-          printf 'language=id\nsize=1280x800\nappearance=light\n' > "$XDG_CONFIG_HOME/Deskcabin/settings"
+          printf 'language=id\nsize=1620x900\nappearance=light\n' > "$XDG_CONFIG_HOME/Deskcabin/settings"
           touch "$DESKCABIN_STORE"
           app=linux/target/release/deskcabin
           "$app" project-add "Studio Pesisir" --key WEB
@@ -35,7 +35,7 @@ jobs:
           "$app" add WEB "Desain halaman utama" --status done
           "$app" add WEB "Rancang tema gelap" --status backlog
           "$app" ringkasan WEB | jq -e '.total == 5 and .persen_selesai == 20'
-          xvfb-run -a -s "-screen 0 1280x800x24" bash -ec '
+          xvfb-run -a -s "-screen 0 1620x900x24" bash -ec '
             linux/target/release/deskcabin &
             pid=$!
             sleep 6
