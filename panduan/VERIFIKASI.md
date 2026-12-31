@@ -14,6 +14,12 @@ Bedakan keberadaan fitur dalam kode, kelulusan uji otomatis, dan pengalaman peng
 | Windows dengan data contoh | Jalankan aplikasi dalam mode uji dan rekam sembilan tampilan dari jendela WinUI | [Pembuatan galeri](https://github.com/hairift/Deskcabin/actions/runs/52876649344) |
 | CLI dan MCP | Buat tugas saling terkait, lepaskan hambatan, ekspor, arsipkan, pulihkan, baca lampiran lewat MCP dan periksa daftar 26 alat | [Skrip yang dapat diulang](../pengujian/alur.py) |
 
+### Pemeriksaan interaksi macOS
+
+[Uji antarmuka macOS](https://github.com/hairift/Deskcabin/actions/runs/52880104150/job/163706468150) merekam papan terang dan gelap, memeriksa menu “Hapus Label…” dengan klik kanan serta Control-klik, dan mengukur gulir vertikal. Posisi gulir bergerak dari 0 ke 764 poin lalu kembali ke 191 poin. Status seret berakhir setelah kartu dilepas.
+
+Skenario pembatalan seret tidak menemukan kartu pada putaran terakhir. [Putaran sebelumnya](https://github.com/hairift/Deskcabin/actions/runs/52879449296/job/163704298036) merekam pembatalan dan perpindahan kartu dengan selisih posisi 0 poin, tetapi gagal pada pembacaan indeks kartu setelah gulir. Penguji kemudian memakai posisi gulir SwiftUI secara langsung agar pengukuran tidak bergantung pada kartu yang sudah didaur ulang.
+
 ### Konektor contoh
 
 - **Kotak masuk.** Dua judul berisi tanda baca dan emoji masuk dengan karakter utuh. Berkas masukan kosong setelah transaksi berhasil.
