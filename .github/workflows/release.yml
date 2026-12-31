@@ -1,0 +1,141 @@
+name: Uji dan kemas Deskcabin
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+env:
+  VERSI: '1.0.0'
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          echo "$xcode"
+          swift --version
+          echo "::notice title=Toolchain::$(basename "$xcode"), $(swift --version 2>&1 | head -1)"
+      - name: Test the core
+        working-directory: core
+        run: cargo test --locked
+      - name: Build the app and the DMG
+        run: |
+          SIGN_IDENTITY=- VERSION="$VERSI" mac/build.sh --dmg
+          cp "dist/Deskcabin-$VERSI.dmg" dist/Deskcabin.dmg
+          codesign --verify --deep --strict "$HOME/Applications/Deskcabin.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macOS
+          path: dist/Deskcabin.dmg
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: GTK 4
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgtk-4-dev
+      - name: Test and build
+        working-directory: linux
+        run: cargo test --locked && cargo build --release --locked
+      - name: Pack
+        run: |
+          version="$VERSI"
+          mkdir -p dist/Deskcabin
+          cp linux/target/release/deskcabin linux/install.sh linux/fonts/Inter-LICENSE.txt LICENSE MIT.txt HAK-CIPTA.txt dist/Deskcabin/
+          cp site/shared/icons/columns-dark.png dist/Deskcabin/deskcabin.png
+          tar -C dist -czf "dist/Deskcabin-$version-linux-x86_64.tar.gz" Deskcabin
+          cp "dist/Deskcabin-$version-linux-x86_64.tar.gz" dist/Deskcabin-linux-x86_64.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Linux
+          path: dist/Deskcabin-linux-x86_64.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: core
+      - name: Rust tests
+        working-directory: core
+        run: cargo test --locked --no-default-features
+      - name: Build the core (x64)
+        working-directory: core
+        run: cargo build --release --locked --no-default-features --lib --bin deskcabin --bin deskcabin-thin
+      - name: Build the core (ARM64)
+        working-directory: core
+        run: |
+          rustup target add aarch64-pc-windows-msvc
+          cargo build --release --locked --no-default-features --lib --bin deskcabin --bin deskcabin-thin --target aarch64-pc-windows-msvc
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Test the C# core against the Rust DLL
+        working-directory: windows
+        run: dotnet test tests/Deskcabin.Core.Tests -c Release --logger "console;verbosity=normal"
+      - name: Publish the app (x64 and ARM64)
+        working-directory: windows
+        shell: pwsh
+        run: |
+          $version = $env:VERSI
+          $root = (Resolve-Path ..).Path
+          dotnet publish src/Deskcabin.App -c Release -r win-x64 -p:Platform=x64 `
+            -p:Version=$version -p:CoreLibraryDir="$root/core/target/release/" -o "$root/dist/Deskcabin-windows-x64"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          dotnet publish src/Deskcabin.App -c Release -r win-arm64 -p:Platform=ARM64 `
+            -p:Version=$version -p:CoreLibraryDir="$root/core/target/aarch64-pc-windows-msvc/release/" -o "$root/dist/Deskcabin-windows-arm64"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Check the published files
+        shell: pwsh
+        run: |
+          foreach ($arch in 'x64', 'arm64') {
+            foreach ($file in 'Deskcabin.exe', 'bin/deskcabin.exe', 'deskcabin_core.dll', 'Microsoft.UI.Xaml.dll', 'resources.pri') {
+              $path = "dist/Deskcabin-windows-$arch/$file"
+              if (-not (Test-Path $path)) { Write-Host "missing $path"; exit 1 }
+            }
+          }
+          $guide = & dist/Deskcabin-windows-x64/bin/deskcabin.exe help 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $guide -notmatch 'Mengelola tugas Deskcabin') { Write-Host $guide; exit 1 }
+      - name: Pack
+        shell: pwsh
+        run: |
+          $version = $env:VERSI
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          foreach ($arch in "x64","arm64") { Copy-Item HAK-CIPTA.txt "dist/Deskcabin-windows-$arch/" }
+          Compress-Archive -Path dist/Deskcabin-windows-x64/* -DestinationPath "artifacts/Deskcabin-$version-windows-x64.zip"
+          Copy-Item "artifacts/Deskcabin-$version-windows-x64.zip" artifacts/Deskcabin-windows-x64.zip
+          Compress-Archive -Path dist/Deskcabin-windows-arm64/* -DestinationPath "artifacts/Deskcabin-$version-windows-arm64.zip"
+          Copy-Item "artifacts/Deskcabin-$version-windows-arm64.zip" artifacts/Deskcabin-windows-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: artifacts/Deskcabin-windows-*.zip
+          if-no-files-found: error
+  rilis:
+    needs: [dmg, linux, windows]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Terbitkan setelah semua platform lulus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = "v$VERSI"
+          (cd dist && sha256sum Deskcabin* > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Deskcabin $VERSI" --notes-file RILIS.md --verify-tag

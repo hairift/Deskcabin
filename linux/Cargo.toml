@@ -1,0 +1,21 @@
+[package]
+name = "deskcabin-linux"
+version = "1.0.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-only"
+
+[[bin]]
+name = "deskcabin"
+path = "src/main.rs"
+
+[dependencies]
+gtk4 = { version = "0.11.5", features = ["v4_12"] }
+deskcabin-core = { path = "../core", default-features = false }
+
+[profile.release]
+codegen-units = 1
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

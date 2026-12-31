@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>Deskcabin.App</RootNamespace>
+    <AssemblyName>Deskcabin</AssemblyName>
+    <ApplicationIcon>Assets\Deskcabin.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <DefineConstants Condition="'$(Configuration)' == 'Debug' or '$(TestTools)' == 'true'">$(DefineConstants);TEST_TOOLS</DefineConstants>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableCoreMrtTooling>false</EnableCoreMrtTooling>
+    <CoreLibraryDir Condition="'$(CoreLibraryDir)' == ''">$(MSBuildThisFileDirectory)../../../core/target/release/</CoreLibraryDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.250602001" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Deskcabin.Core/Deskcabin.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../../site/logo.png" Link="Assets/logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../../site/maskot.png" Link="Assets/maskot.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../MIT.txt" Link="licenses/MIT.txt" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="../../../LICENSE" Link="LICENSE" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="../../LICENSES/Lucide-LICENSE.txt" Link="licenses/Lucide-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgMicrosoft_WindowsAppSDK)/license.txt" Link="licenses/WindowsAppSDK-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(PkgMicrosoft_WindowsAppSDK)/NOTICE.txt" Link="licenses/WindowsAppSDK-NOTICE.txt" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CoreLibraryDir)deskcabin_core.dll" Condition="Exists('$(CoreLibraryDir)deskcabin_core.dll')" Link="deskcabin_core.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CoreLibraryDir)deskcabin-thin.exe" Condition="Exists('$(CoreLibraryDir)deskcabin-thin.exe')" Link="bin/deskcabin.exe" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(CoreLibraryDir)deskcabin.exe" Condition="!Exists('$(CoreLibraryDir)deskcabin-thin.exe') and Exists('$(CoreLibraryDir)deskcabin.exe')" Link="bin/deskcabin.exe" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <Target Name="IncludeWinUIResources" BeforeTargets="AssignTargetPaths"
+          DependsOnTargets="GetExtractMicrosoftWindowsAppSDKMsixFilesInputs"
+          Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <PropertyGroup>
+      <WinUIResourceDir>$(SelfContainedIntermediateOutputPath)FrameworkResources</WinUIResourceDir>
+    </PropertyGroup>
+    <Unzip SourceFiles="@(MicrosoftWindowsAppSDKMsix)" DestinationFolder="$(WinUIResourceDir)"
+           Include="resources.pri" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <None Include="$(WinUIResourceDir)/resources.pri" Link="resources.pri"
+            CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RequireNativeCoreForPublish" BeforeTargets="PrepareForPublish">
+    <Error Condition="!Exists('$(CoreLibraryDir)deskcabin_core.dll') or (!Exists('$(CoreLibraryDir)deskcabin-thin.exe') and !Exists('$(CoreLibraryDir)deskcabin.exe'))"
+           Text="Build the Rust DLL and deskcabin command for $(RuntimeIdentifier) first, or set CoreLibraryDir to their output directory." />
+  </Target>
+</Project>

@@ -1,0 +1,4 @@
+[bindings.swift]
+module_name = "DeskcabinCore"
+ffi_module_name = "DeskcabinCoreFFI"
+ffi_module_filename = "DeskcabinCoreFFI"
