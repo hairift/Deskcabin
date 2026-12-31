@@ -8,6 +8,7 @@ Bedakan keberadaan fitur dalam kode, kelulusan uji otomatis, dan pengalaman peng
 |---|---|---|
 | Windows x64 | 199 pengujian pustaka Rust dan 4 pengujian peluncur CLI. 235 pengujian C# terhadap DLL Rust | [Log Windows](https://github.com/hairift/Deskcabin/actions/runs/52877826623/job/163698914460) |
 | Windows ARM64 | Kompilasi DLL dan CLI untuk ARM64, penerbitan aplikasi, pemeriksaan isi ZIP. Aplikasi belum dijalankan di perangkat ARM64 | [Alur rilis](https://github.com/hairift/Deskcabin/actions/runs/52877826623) |
+| macOS 26 | 210 pengujian inti Rust dan 3 pengujian peluncur. Aplikasi SwiftUI dibangun, tanda tangan ad hoc diperiksa dan DMG dibuat | [Log macOS](https://github.com/hairift/Deskcabin/actions/runs/52877826623/job/163698914050) |
 | Linux x86_64 | 49 pengujian GTK dan kompilasi versi rilis pada Ubuntu 24.04 | [Log Linux](https://github.com/hairift/Deskcabin/actions/runs/52877826623/job/163698914523) |
 | Linux dalam layar virtual | Buat proyek dan lima tugas termasuk satu tugas selesai. Periksa laporan 20%, buka jendela GTK dan rekam papan | [Tangkapan Linux](../site/galeri/linux.png) |
 | Windows dengan data contoh | Jalankan aplikasi dalam mode uji dan rekam sembilan tampilan dari jendela WinUI | [Pembuatan galeri](https://github.com/hairift/Deskcabin/actions/runs/52876649344) |

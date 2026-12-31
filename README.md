@@ -74,6 +74,15 @@ Tangkapan layar berikut direkam dari aplikasi dengan data contoh. Empat bagian p
 ![Papan Studio Pesisir di Linux](site/galeri/linux.png)
 </details>
 
+<details>
+<summary><strong>🍎 macOS · Tampilan terang dan gelap</strong></summary>
+
+Menu menggunakan bahasa Indonesia. Judul kartu dan nama kolom mengikuti isi proyek contoh.
+
+![Kanban terang di macOS](site/galeri/mac-terang.png)
+![Kanban gelap di macOS](site/galeri/mac-gelap.png)
+</details>
+
 ## Fitur utama
 
 | Bidang | Yang bisa dilakukan |

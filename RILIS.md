@@ -29,3 +29,11 @@ Unduh [SHA256SUMS.txt](https://github.com/hairift/Deskcabin/releases/download/v1
 Paket Windows belum ditandatangani dengan sertifikat penerbit. Paket macOS memakai tanda tangan ad hoc dan belum dinotarisasi Apple. Sistem bisa menampilkan peringatan saat aplikasi dibuka. Periksa asal berkas dan checksum. Hentikan instalasi jika hasilnya berbeda. Build otomatis tidak mencakup semua interaksi pada perangkat fisik.
 
 [Mulai menggunakan Deskcabin](https://github.com/hairift/Deskcabin#readme) · [Cakupan 150 fitur](https://github.com/hairift/Deskcabin/blob/main/panduan/FITUR.md) · [Laporkan masalah](https://github.com/hairift/Deskcabin/issues) · [Lisensi GPLv3](https://github.com/hairift/Deskcabin/blob/main/LICENSE)
+
+## Contoh konektor opsional
+
+[Unduh Deskcabin-konektor.zip](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin-konektor.zip) untuk mengimpor baris berkas sebagai tugas atau mencoba sinkronisasi S3 dengan data uji. Paket ini memerlukan Python 3.9+ dan CLI Deskcabin. Ekstrak ZIP lalu baca **CONNECTORS.md** sebelum mengaktifkan konektor.
+
+Paket tambahan dibuat dari [pembaruan b70c783](https://github.com/hairift/Deskcabin/commit/b70c783) setelah tag aplikasi. Gunakan versi ini untuk memperoleh perbaikan UTF-8 dan pelaporan galat di Windows. Kedua contoh terpisah dari aplikasi desktop dan tidak dijalankan otomatis. Uji S3 menggunakan server tiruan lokal.
+
+SHA-256 khusus paket konektor adalah **69edd1c6cec3ae933c9d7704a2e53965a9d4518150fef2d5eab58704689af668**.
