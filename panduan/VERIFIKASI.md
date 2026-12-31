@@ -1,8 +1,18 @@
-# Verifikasi Deskcabin 1.0.0
+# Verifikasi Deskcabin
 
 Bedakan keberadaan fitur dalam kode, kelulusan uji otomatis, dan pengalaman pengguna pada perangkat nyata. [Matriks fitur](FITUR.md) merangkum kemampuan setiap antarmuka. Halaman ini mencatat apa yang dijalankan secara langsung.
 
-## Hasil pengujian
+## Tampilan versi 1.1.0
+
+- [Windows, Linux dan macOS](https://github.com/hairift/Deskcabin/actions/runs/52883354657). Ketiga pekerjaan kompilasi berhasil dan galeri Windows dijalankan pada basis data sementara. GitHub menolak tahap penerbitan dari cabang utama dengan HTTP 403. [Alur berdasarkan tag](https://github.com/hairift/Deskcabin/actions/runs/52884477461) menggunakan komit yang sama. Windows ARM64 melalui kompilasi dan pemeriksaan paket tanpa uji pada perangkat ARM64.
+- [Papan macOS](https://github.com/hairift/Deskcabin/actions/runs/52883349945/job/163717224859). Penempatan antarkolom, di dalam kolom, pembatalan seret dan pemindahan antarkelompok menghasilkan selisih 0 poin antara posisi tujuan animasi dan posisi akhir kartu.
+- [Papan Linux](https://github.com/hairift/Deskcabin/actions/runs/52883695293). Pengujian layar virtual memakai proyek Studio Pesisir dengan lima kartu dan satu tugas selesai. Laporan CLI harus menunjukkan kemajuan 20%.
+- Situs diuji di Edge pada lebar 320 sampai 1440 piksel. Pemeriksaan mencakup pemilihan tema, pembesaran tangkapan layar, tombol Escape dan pengurangan gerakan.
+- Rasio kontras teks utama terhadap latar dasar adalah 12,92:1 pada mode terang dan 12,70:1 pada mode gelap. Perhitungan ini menggunakan warna dasar tanpa efek transparansi. Hasilnya tidak mewakili setiap kombinasi warna kustom.
+
+Tangkapan layar merekam keadaan akhir. Untuk memeriksa gerak tinta di desktop, ikuti langkah pengujian tampilan di bagian akhir. Gambar Miles Morales yang disertakan di tema Jaring Merah memiliki SHA-256 yang sama dengan berkas sumber yang diberikan pemilik proyek.
+
+## Riwayat pengujian versi 1.0.0
 
 | Lingkungan | Pemeriksaan | Bukti |
 |---|---|---|

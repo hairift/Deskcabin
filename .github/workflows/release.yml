@@ -1,11 +1,6 @@
 name: Uji dan kemas Deskcabin
 on:
   workflow_dispatch:
-    inputs:
-      terbitkan:
-        type: boolean
-        default: false
-        description: Buat tag dan terbitkan paket setelah semua uji lulus
   push:
     tags: ['v*']
 env:
@@ -153,7 +148,7 @@ jobs:
 
   rilis:
     needs: [dmg, linux, windows]
-    if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && inputs.terbitkan)
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -169,11 +164,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v$VERSI"
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$GITHUB_REF_NAME" = "$tag"; fi
+          test "$GITHUB_REF_NAME" = "$tag"
           git archive --format=zip --prefix=Deskcabin-konektor/ -o dist/Deskcabin-konektor.zip HEAD samples CONNECTORS.md LICENSE MIT.txt HAK-CIPTA.txt
           test -s dist/Deskcabin.dmg
           test -s dist/Deskcabin-linux-x86_64.tar.gz
           test -s dist/Deskcabin-windows-x64.zip
           test -s dist/Deskcabin-windows-arm64.zip
           (cd dist && sha256sum Deskcabin* > SHA256SUMS.txt)
-          gh release create "$tag" dist/Deskcabin* dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Deskcabin $VERSI" --notes-file RILIS.md
+          gh release create "$tag" dist/Deskcabin* dist/SHA256SUMS.txt --verify-tag --title "Deskcabin $VERSI" --notes-file RILIS.md

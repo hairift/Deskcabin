@@ -111,6 +111,8 @@ Pilih mode sistem, terang atau gelap dalam pengaturan tampilan. Gunakan editor t
 | Senja | Tanah liat dan cokelat hangat, mengikuti mode aplikasi | `#ECE0D6` · `#C08C6B` · `#814D3C` |
 | Jaring Merah | Merah bata dan arang dengan Miles Morales di bilah sisi | `#272631` · `#713C49` · `#B9535B` |
 
+Untuk melihat Miles Morales, buka proyek, pilih Jaring Merah dan tampilkan bilah sisi. Jika ruang vertikal terbatas, perbesar tinggi jendela. Pada proyek dari versi sebelumnya, pilih kembali palet untuk menerapkan warna baru.
+
 Saat mode berganti, sapuan tinta menyebar dari sudut kanan atas sekitar 1,5 detik. Pengaturan pengurangan gerakan sistem dapat menonaktifkan efek ini. Coba juga tombol tema di [situs Deskcabin](https://hairift.github.io/Deskcabin/).
 
 ## Terminal dan agen
@@ -151,3 +153,5 @@ Untuk MCP, gunakan jalur absolut CLI sebagai program dan `mcp` sebagai argumen t
 Inti Rust melayani antarmuka C# dan WinUI 3 di Windows, SwiftUI dan AppKit di macOS, serta Rust dan GTK 4 di Linux. [Panduan pengembangan](panduan/PENGEMBANGAN.md) memuat diagram arsitektur, cara membangun setiap aplikasi, pengujian dan tahapan kontribusi. Sertakan versi aplikasi, sistem operasi serta langkah reproduksi saat [melaporkan masalah](https://github.com/hairift/Deskcabin/issues).
 
 **Deskcabin © 2026 Muhammad Arif Triyana.** Anda dapat mempelajari, memodifikasi dan mendistribusikan Deskcabin sesuai [GNU GPL versi 3](LICENSE). Sertakan nama pencipta melalui [pemberitahuan hak cipta](HAK-CIPTA.txt), pertahankan [pemberitahuan komponen MIT](MIT.txt), tandai perubahan dan sediakan kode sumber yang sesuai ketika mendistribusikan versi turunan.
+
+Ilustrasi Miles Morales dalam tema Jaring Merah dan tangkapan layarnya dikecualikan dari lisensi kode. Izin distribusi ilustrasi belum diverifikasi. Lihat [keterangan aset](HAK-CIPTA.txt).

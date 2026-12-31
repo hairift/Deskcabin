@@ -24,8 +24,8 @@ function ikutiSistem() {
 // Jari-jari tiap titik berbeda agar sapuan dari kanan atas menyerupai tepi tinta.
 function tepiTinta(lebar, jari, waktu) {
   const titik = [lebar + "px 0px"];
-  for (let i = 0; i <= 540; i++) {
-    const sudut = i * Math.PI / 1080;
+  for (let i = 0; i <= 270; i++) {
+    const sudut = i * Math.PI / 540;
     const lekuk = .055 * Math.sin(17 * sudut + waktu) + .042 * Math.sin(38 * sudut);
     const riak = .022 * Math.cos(93 * sudut + waktu) + .012 * Math.sin(201 * sudut);
     const pusaran = Math.sin(2 * sudut) * (.026 * Math.sin(75 * sudut + waktu)
@@ -58,7 +58,7 @@ async function gantiTema() {
       clipPath: tepiTinta(lebar, jarak * i / 12, i / 3),
     }));
     akar.animate(bingkai, {
-      duration: 1500,
+      duration: 930,
       easing: "cubic-bezier(.42,0,.3,1)",
       pseudoElement: "::view-transition-new(root)",
     });
@@ -73,10 +73,63 @@ pilihanSistem.addEventListener("change", ikutiSistem);
 tombol.hidden = false;
 tombol.addEventListener("click", gantiTema);
 
-// Jika galeri belum tersedia atau gagal dimuat, tautan unduh tetap dapat digunakan.
-const pratinjau = document.querySelector("figure img");
-function periksaGaleri() {
-  pratinjau.closest("figure").hidden = pratinjau.naturalWidth === 0;
+const galeri = document.querySelector("#galeri");
+const layar = document.querySelector("#layar");
+const perbesar = document.querySelector("#perbesar");
+const zoom = document.querySelector("#zoom");
+const dialog = document.querySelector("dialog");
+const statusGaleri = document.querySelector("figcaption [role=status]");
+const tombolGaleri = [...galeri.querySelectorAll("button")];
+
+function tampilkan(gambar, tombol) {
+  layar.src = perbesar.href = gambar.src;
+  layar.alt = gambar.alt;
+  statusGaleri.textContent = gambar.alt;
+  for (const item of tombolGaleri) {
+    item.setAttribute("aria-pressed", String(item === tombol));
+  }
 }
-if (pratinjau.complete) periksaGaleri();
-else pratinjau.addEventListener("error", periksaGaleri);
+
+// Tampilkan pilihan setelah berkas tangkapan layar berhasil dimuat.
+for (const tombol of tombolGaleri) {
+  const gambar = new Image();
+  gambar.alt = "Papan Kanban Deskcabin dalam tema " + tombol.textContent;
+  gambar.onload = () => {
+    tombol.hidden = false;
+    galeri.hidden = false;
+    if (!layar.naturalWidth && layar.complete) tampilkan(gambar, tombol);
+  };
+  gambar.onerror = () => { tombol.hidden = true; };
+  gambar.src = "galeri/" + tombol.dataset.gambar + ".png";
+  tombol.addEventListener("click", () => tampilkan(gambar, tombol));
+}
+
+function bukaGambar() {
+  const gambar = dialog.querySelector("img");
+  gambar.src = layar.src;
+  gambar.alt = layar.alt;
+  dialog.showModal();
+  gambar.parentElement.scrollTo(0, 0);
+}
+
+if (dialog.showModal) {
+  // Pisahkan area gulir agar tombol tutup selalu terjangkau di layar kecil.
+  const gambar = dialog.querySelector("img");
+  const area = document.createElement("div");
+  area.className = "area-gambar";
+  area.tabIndex = 0;
+  area.setAttribute("role", "region");
+  area.setAttribute("aria-label", "Gulir untuk melihat detail tangkapan layar");
+  dialog.append(area);
+  area.append(gambar);
+  zoom.hidden = false;
+  zoom.addEventListener("click", bukaGambar);
+  perbesar.addEventListener("click", peristiwa => {
+    if (peristiwa.ctrlKey || peristiwa.metaKey || peristiwa.shiftKey) return;
+    peristiwa.preventDefault();
+    bukaGambar();
+  });
+  dialog.addEventListener("click", peristiwa => {
+    if (peristiwa.target === dialog || peristiwa.target.tagName === "IMG") dialog.close();
+  });
+}
