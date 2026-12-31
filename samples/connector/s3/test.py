@@ -6,6 +6,7 @@ request's signature), three stores in a temporary folder, and the `deskcabin` co
 
 The default command is core/target/debug/deskcabin (`cd core && cargo build`).
 """
+from contextlib import closing
 import hashlib
 import http.server
 import importlib.machinery
@@ -182,7 +183,7 @@ class Device:
 
     def ob(self, *args, stdin=None, ok=True):
         env = dict(os.environ, DESKCABIN_SECRETS="file", DESKCABIN_ACTOR="tester")
-        done = subprocess.run([DESKCABIN, "--store", self.store, *args], input=stdin, text=True,
+        done = subprocess.run([DESKCABIN, "--store", self.store, *args], input=stdin, encoding="utf-8",
                               capture_output=True, env=env)
         if ok and done.returncode != 0:
             raise AssertionError("deskcabin {} failed: {}{}".format(" ".join(args), done.stdout, done.stderr))
@@ -223,7 +224,7 @@ def main():
         a = Device(root, "A", endpoint)
         # A board from before the change feed existed: its rows have no change lines.
         a.ob("import", os.path.join(REPO, "samples", "sample-data.json"))
-        with sqlite3.connect(a.store) as db:
+        with closing(sqlite3.connect(a.store)) as db, db:
             db.execute("DELETE FROM change_feed")
             db.execute("DELETE FROM field_clock")
         b = Device(root, "B", endpoint)
@@ -277,7 +278,7 @@ def main():
         # Mistakes point at the setting to fix.
         wrong = Device(root, "D", endpoint, passphrase="another passphrase")
         done = wrong.ob("connector", "run", "s3", "--check", ok=False)
-        check(done.returncode == 1 and '"setting": "passphrase"' in done.stderr, "a wrong passphrase is named")
+        check(done.returncode == 1 and '"setting": "passphrase"' in done.stderr, "a wrong passphrase is named" + "\n" + done.stderr + done.stdout)
         wrong.ob("connector", "set", "s3", "passphrase", stdin="correct horse battery staple")
         wrong.ob("connector", "set", "s3", "secret_key", stdin="not the key")
         done = wrong.ob("connector", "run", "s3", ok=False)

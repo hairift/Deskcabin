@@ -92,3 +92,13 @@ Untuk pemasangan lokal jalankan `./linux/install.sh`. Letakkan `~/.local/bin` di
 ## Hak cipta
 
 Deskcabin © 2026 Muhammad Arif Triyana. Distribusi Deskcabin memakai [GNU GPL versi 3](../LICENSE). Pertahankan [pemberitahuan hak cipta](../HAK-CIPTA.txt) serta [pemberitahuan MIT komponen yang diadaptasi](../MIT.txt). Saat mendistribusikan versi modifikasi, tandai perubahan dan tanggalnya, sertakan lisensi dan sediakan kode sumber yang sesuai menurut GPLv3. Lisensi font dan ikon pihak ketiga tetap berlaku.
+
+## Uji alur CLI dan MCP
+
+Setelah membangun CLI, jalankan perintah berikut dari akar repositori dengan Python 3.9+. Di Windows gunakan `python` dan tambahkan `.exe` ke jalur CLI.
+
+```bash
+python3 pengujian/alur.py core/target/release/deskcabin
+```
+
+Skrip membuat direktori sementara dengan basis data kosong. Skrip memeriksa label, hambatan, laporan progres, lampiran, ekspor, arsip, pemulihan, negosiasi MCP dan pembacaan tugas oleh agen. Direktori sementara dibersihkan setelah uji. Hindari opsi Python `-O` karena menonaktifkan pemeriksaan hasil.

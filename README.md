@@ -33,9 +33,11 @@ Lihat [catatan rilis](RILIS.md) untuk memeriksa checksum dan status tanda tangan
 4. **Mulai bekerja.** Pindahkan kartu ke kolom yang sedang dikerjakan. Gunakan pengatur waktu jika ingin merekam durasi. Memulai pencatatan lain menghentikan pengatur sebelumnya.
 5. **Tinjau hasil.** Tandai tugas selesai, buka riwayat untuk melihat perubahan, lalu ekspor proyek. Arsipkan pekerjaan lama bila ingin menyembunyikannya tanpa kehilangan riwayat.
 
+[Panduan penggunaan, pintasan dan pemecahan masalah](panduan/PEMAKAIAN.md)
+
 ## Galeri aplikasi
 
-Tangkapan layar berikut berasal dari aplikasi Windows dengan data contoh. Klik judul untuk membuka bagian yang diinginkan.
+Tangkapan layar berikut direkam dari aplikasi dengan data contoh. Empat bagian pertama menampilkan Windows. Klik judul untuk membuka galeri atau lihat [hasil pengujian](panduan/VERIFIKASI.md).
 
 <details>
 <summary><strong>📋 Papan Kanban dan daftar tugas</strong></summary>
@@ -64,6 +66,12 @@ Tangkapan layar berikut berasal dari aplikasi Windows dengan data contoh. Klik j
 
 ![Mode gelap](site/galeri/gelap.png)
 ![Tema Jaring Merah](site/galeri/jaring.png)
+</details>
+
+<details>
+<summary><strong>🐧 Linux · Papan GTK dengan antarmuka Indonesia</strong></summary>
+
+![Papan Studio Pesisir di Linux](site/galeri/linux.png)
 </details>
 
 ## Fitur utama

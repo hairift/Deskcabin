@@ -2,6 +2,10 @@
 
 Konektor adalah program lokal yang dapat membaca pengaturan dan memanggil CLI. Aplikasi utama tidak memerlukan konektor untuk bekerja. Gunakan [Kotak masuk](samples/connector/inbox/README.md) untuk mencoba otomatisasi berkas atau lihat [contoh S3](samples/connector/s3/README.md) untuk pertukaran perubahan.
 
+## Unduh contoh
+
+Gunakan [paket konektor untuk versi 1.0.0](https://github.com/hairift/Deskcabin/releases/download/v1.0.0/Deskcabin-konektor.zip) atau folder `samples/connector` dari cabang utama. Ekstrak seluruh ZIP, lalu buka terminal di folder yang berisi `CONNECTORS.md`. Kedua contoh memerlukan Python 3.9 atau yang lebih baru serta CLI Deskcabin. Di Windows, gunakan paket ini untuk memperoleh perbaikan karakter Unicode dan pelaporan galat.
+
 ## Sebelum memasang
 
 1. Baca `connector.json`, lalu periksa program yang ditunjuk oleh `run`. Konektor berjalan dengan hak akun pengguna. Izin API membatasi panggilan ke Deskcabin, tetapi tidak mengisolasi proses dari seluruh sistem.

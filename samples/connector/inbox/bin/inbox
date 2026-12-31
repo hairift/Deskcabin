@@ -46,7 +46,7 @@ def main():
         json.dumps({"tool": "create_task", "args": {"project": key, "title": title, "status": lane}}) + "\n"
         for title in lines
     )
-    done = subprocess.run([os.environ["DESKCABIN"], "batch"], input=calls, text=True, capture_output=True)
+    done = subprocess.run([os.environ["DESKCABIN"], "batch"], input=calls, encoding="utf-8", capture_output=True)
     if done.returncode != 0:
         say(error=done.stderr.strip())
         return 1

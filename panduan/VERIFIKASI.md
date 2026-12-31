@@ -1,0 +1,37 @@
+# Verifikasi Deskcabin 1.0.0
+
+Bedakan keberadaan fitur dalam kode, kelulusan uji otomatis, dan pengalaman pengguna pada perangkat nyata. [Matriks fitur](FITUR.md) merangkum kemampuan setiap antarmuka. Halaman ini mencatat apa yang dijalankan secara langsung.
+
+## Hasil pengujian
+
+| Lingkungan | Pemeriksaan | Bukti |
+|---|---|---|
+| Windows x64 | 199 pengujian pustaka Rust dan 4 pengujian peluncur CLI. 235 pengujian C# terhadap DLL Rust | [Log Windows](https://github.com/hairift/Deskcabin/actions/runs/52877826623/job/163698914460) |
+| Windows ARM64 | Kompilasi DLL dan CLI untuk ARM64, penerbitan aplikasi, pemeriksaan isi ZIP. Aplikasi belum dijalankan di perangkat ARM64 | [Alur rilis](https://github.com/hairift/Deskcabin/actions/runs/52877826623) |
+| Linux x86_64 | 49 pengujian GTK dan kompilasi versi rilis pada Ubuntu 24.04 | [Log Linux](https://github.com/hairift/Deskcabin/actions/runs/52877826623/job/163698914523) |
+| Linux dalam layar virtual | Buat proyek dan lima tugas termasuk satu tugas selesai. Periksa laporan 20%, buka jendela GTK dan rekam papan | [Tangkapan Linux](../site/galeri/linux.png) |
+| Windows dengan data contoh | Jalankan aplikasi dalam mode uji dan rekam sembilan tampilan dari jendela WinUI | [Pembuatan galeri](https://github.com/hairift/Deskcabin/actions/runs/52876649344) |
+| CLI dan MCP | Buat tugas saling terkait, lepaskan hambatan, ekspor, arsipkan, pulihkan, baca lampiran lewat MCP dan periksa daftar 26 alat | [Skrip yang dapat diulang](../pengujian/alur.py) |
+
+### Konektor contoh
+
+- **Kotak masuk.** Dua judul berisi tanda baca dan emoji masuk dengan karakter utuh. Berkas masukan kosong setelah transaksi berhasil.
+- **S3.** Uji pada Windows menggunakan layanan lokal tiruan berhasil menyelesaikan 269 permintaan. Skenario mencakup impor awal 56 tugas, penyuntingan pada beberapa perangkat, pemulihan keadaan, pergantian folder dan pelaporan pengaturan yang salah. Ini menguji perilaku contoh dan tidak menilai keamanan layanan S3 atau menggantikan audit independen.
+- **Paket terpisah.** Pembaruan penanganan UTF-8 dan kode keluar peluncur Windows tersedia di cabang utama dan paket konektor tambahan. Untuk contoh ini gunakan paket tambahan, karena arsip kode sumber otomatis tag v1.0.0 dibuat sebelum perbaikan tersebut.
+
+Jalankan skrip dari [panduan pengembangan](PENGEMBANGAN.md). Skrip menggunakan data sementara. Integrasi eksternal seperti akun penyimpanan nyata tidak diperlukan untuk menguji alur lokal.
+
+## Batas pengujian
+
+- Gambar dibuat dengan data contoh. Nama proyek dan isi kartu tidak berasal dari data pengguna.
+- Uji otomatis tidak memverifikasi satu per satu semua kombinasi bahasa, perangkat input, skala monitor dan tema. Nama kolom adalah data proyek yang dapat disunting, sehingga dapat tetap berbahasa Inggris setelah bahasa menu berubah.
+- Pembuatan paket tidak membuktikan kompatibilitas dengan setiap distribusi Linux, setiap pembaruan Windows atau komputer Mac berbasis Intel.
+- Sebelum memakai data penting, coba pemulihan di ruang sementara serta periksa isi catatan, jumlah tugas dan lampiran. Jangan berbagi cadangan asli melalui laporan masalah.
+
+## Cara mengecek perubahan tampilan
+
+1. Buat proyek tanpa data, periksa layar sambutan, kemudian buat kartu dengan judul panjang dan beberapa label.
+2. Buka daftar dan papan. Ubah lebar jendela, buka panel detail dan pastikan kolom di luar layar dapat dicapai dengan menggulir mendatar.
+3. Pilih Laguna, Senja dan Jaring Merah secara bergantian. Ubah mode terang dan gelap. Ulangi dengan pengurangan gerakan aktif.
+4. Gunakan papan ketik untuk membuka pencarian, menyeleksi tugas, memindahkan tugas ke kolom berikutnya dan menandainya selesai.
+5. Buka ulang aplikasi untuk memastikan preferensi dan data tersimpan. Bandingkan hasil dengan `deskcabin ringkasan KUNCI`.
