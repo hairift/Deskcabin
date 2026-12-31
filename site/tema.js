@@ -81,17 +81,41 @@ const dialog = document.querySelector("dialog");
 const statusGaleri = document.querySelector("figcaption [role=status]");
 const tombolGaleri = [...galeri.querySelectorAll("button")];
 
-function tampilkan(gambar, tombol) {
-  layar.src = perbesar.href = gambar.src;
-  layar.alt = gambar.alt;
-  statusGaleri.textContent = gambar.alt;
+const tinta = document.querySelector("#tinta");
+const rekaman = document.querySelector("#rekaman");
+const galat = document.querySelector("#galat");
+
+function pilih(tombol) {
+  const video = tombol === tinta;
+  if (!video) rekaman.pause();
+  perbesar.hidden = video;
+  rekaman.hidden = !video;
+  galat.hidden = !video || !rekaman.error;
+  zoom.hidden = video || !dialog.showModal;
   for (const item of tombolGaleri) {
     item.setAttribute("aria-pressed", String(item === tombol));
   }
 }
 
+function tampilkan(gambar, tombol) {
+  pilih(tombol);
+  layar.src = perbesar.href = gambar.src;
+  layar.alt = gambar.alt;
+  statusGaleri.textContent = gambar.alt;
+}
+
+tinta.addEventListener("click", () => {
+  pilih(tinta);
+  statusGaleri.textContent = rekaman.getAttribute("aria-label");
+  rekaman.currentTime = 0;
+  rekaman.play().catch(() => {
+    // Kontrol bawaan tetap tersedia jika peramban membatasi pemutaran.
+    if (rekaman.error && !rekaman.hidden) galat.hidden = false;
+  });
+});
+
 // Tampilkan pilihan setelah berkas tangkapan layar berhasil dimuat.
-for (const tombol of tombolGaleri) {
+for (const tombol of galeri.querySelectorAll("[data-gambar]")) {
   const gambar = new Image();
   gambar.alt = "Papan Kanban Deskcabin dalam tema " + tombol.textContent;
   gambar.onload = () => {
@@ -113,15 +137,6 @@ function bukaGambar() {
 }
 
 if (dialog.showModal) {
-  // Pisahkan area gulir agar tombol tutup selalu terjangkau di layar kecil.
-  const gambar = dialog.querySelector("img");
-  const area = document.createElement("div");
-  area.className = "area-gambar";
-  area.tabIndex = 0;
-  area.setAttribute("role", "region");
-  area.setAttribute("aria-label", "Gulir untuk melihat detail tangkapan layar");
-  dialog.append(area);
-  area.append(gambar);
   zoom.hidden = false;
   zoom.addEventListener("click", bukaGambar);
   perbesar.addEventListener("click", peristiwa => {

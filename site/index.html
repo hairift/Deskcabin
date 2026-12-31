@@ -21,6 +21,7 @@
   <svg class="simbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="panah" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
     <symbol id="keluar" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="kilau" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0C23 15 25 17 40 20Q23 22 20 40Q18 23 0 20Q18 17 20 0"/></symbol>
   </svg>
   <a class="lewati" href="#isi">Lewati navigasi</a>
   <header>
@@ -37,40 +38,53 @@
   </header>
   <main id="isi">
     <section class="salam" aria-labelledby="judul">
-      <div class="pengantar">
-        <a class="versi" href="https://github.com/hairift/Deskcabin/releases/latest">Deskcabin v1.1.0 <svg aria-hidden="true"><use href="#keluar"/></svg></a>
-        <h1 id="judul">Papan Kanban untuk desktop</h1>
-        <p>Atur tugas per proyek dan periksa tenggat dari satu beranda. Deskcabin menyimpan catatan dan lampiran di komputer Anda sehingga Anda bisa bekerja tanpa internet.</p>
+      <div>
+        <a class="versi" href="https://github.com/hairift/Deskcabin/releases/latest">Deskcabin v1.2.0 <svg aria-hidden="true"><use href="#keluar"/></svg></a>
+        <h1 id="judul">Proyek rapi.<br><em>Pikiran lega.</em></h1>
+        <p>Atur tugas, catatan, dan tenggat di satu tempat. Semuanya tersimpan di komputer Anda dan bisa dibuka tanpa internet.</p>
         <div class="aksi">
-          <a class="utama" href="#unduh"><svg aria-hidden="true"><use href="#panah"/></svg>Unduh aplikasi</a>
-          <a href="https://github.com/hairift/Deskcabin">GitHub <svg aria-hidden="true"><use href="#keluar"/></svg></a>
+          <a class="utama" href="#unduh"><svg aria-hidden="true"><use href="#panah"/></svg>Unduh gratis</a>
+          <a href="https://github.com/hairift/Deskcabin">Lihat di GitHub <svg aria-hidden="true"><use href="#keluar"/></svg></a>
         </div>
-        <small>Windows, macOS, dan Linux</small>
       </div>
-      <figure aria-label="Galeri tampilan Deskcabin">
-        <a id="perbesar" href="galeri/papan.png" aria-label="Perbesar tangkapan layar">
-          <img id="layar" src="galeri/papan.png" alt="Papan Kanban Deskcabin dalam mode terang" width="1500" height="960" fetchpriority="high">
-        </a>
-        <figcaption>
-          <div id="galeri" role="group" aria-label="Pilih tangkapan layar" hidden>
-            <button data-gambar="papan" aria-pressed="true">Terang</button>
-            <button data-gambar="gelap" aria-pressed="false" hidden>Gelap</button>
-            <button data-gambar="senja" aria-pressed="false" hidden>Senja</button>
-            <button data-gambar="jaring" aria-pressed="false" hidden>Jaring Merah</button>
-          </div>
-          <button id="zoom" aria-label="Perbesar tangkapan layar" title="Perbesar" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/></svg>
-          </button>
-          <span class="pembaca" role="status"></span>
-        </figcaption>
-      </figure>
-      <dialog aria-label="Tangkapan layar ukuran penuh">
-        <form method="dialog"><button aria-label="Tutup" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
-        <img alt="">
-      </dialog>
+      <div class="ilustrasi">
+        <svg aria-hidden="true"><use href="#kilau"/></svg>
+        <svg aria-hidden="true"><use href="#kilau"/></svg>
+        <svg aria-hidden="true"><use href="#kilau"/></svg>
+        <img fetchpriority="high" src="maskot.png" width="1225" height="1284" alt="Platipus Deskcabin melambaikan tangan sambil membawa daftar tugas">
+      </div>
     </section>
+    <figure id="pratinjau" aria-label="Pratinjau Deskcabin">
+      <figcaption>
+        <div id="galeri" role="group" aria-label="Pilih tampilan aplikasi" hidden>
+          <button data-gambar="papan" aria-pressed="true">Terang</button>
+          <button data-gambar="gelap" aria-pressed="false" hidden>Gelap</button>
+          <button data-gambar="senja" aria-pressed="false" hidden>Senja</button>
+          <button id="tinta" aria-pressed="false" aria-controls="rekaman">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>
+            Transisi tinta
+          </button>
+        </div>
+        <button id="zoom" aria-label="Perbesar tangkapan layar" title="Perbesar" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/></svg>
+        </button>
+        <span class="pembaca" role="status"></span>
+      </figcaption>
+      <a id="perbesar" href="galeri/papan.png" aria-label="Perbesar tangkapan layar">
+        <img id="layar" src="galeri/papan.png" alt="Papan Kanban Deskcabin dalam mode terang" width="1500" height="960">
+      </a>
+      <video id="rekaman" controls playsinline hidden preload="none" poster="galeri/gelap.png" src="galeri/tinta.mp4"
+        aria-label="Sapuan tinta dari sudut kanan atas mengubah papan Deskcabin dari gelap ke terang"></video>
+      <p id="galat" hidden>Rekaman tidak dapat diputar. <a href="galeri/tinta.mp4">Unduh video MP4</a></p>
+    </figure>
+    <dialog aria-label="Tangkapan layar ukuran penuh">
+      <form method="dialog"><button aria-label="Tutup" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+      <div class="area-gambar" tabindex="0" role="region" aria-label="Gulir untuk melihat detail tangkapan layar">
+        <img alt="">
+      </div>
+    </dialog>
     <section id="fitur" aria-labelledby="judul-fitur">
-      <h2 id="judul-fitur">Fitur Deskcabin</h2>
+      <h2 id="judul-fitur">Dari ide sampai selesai.</h2>
       <div class="fitur">
         <article>
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M7 8v8m5-8v5m5-5v2"/></svg>
@@ -90,7 +104,7 @@
         <article>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 0-9 9c4 0-2-7 4-7 3 0 5 0 5-2Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="15" cy="8" r="1"/></svg>
           <h3>Tema per proyek</h3>
-          <p>Bedakan proyek dengan palet Laguna, Senja, atau Jaring Merah. Sesuaikan warna dan pilih mode terang atau gelap.</p>
+          <p>Bedakan proyek dengan palet Laguna atau Senja. Sesuaikan warna dan pilih mode terang atau gelap.</p>
         </article>
         <article>
           <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></svg>
@@ -107,7 +121,7 @@
     <section id="unduh" aria-labelledby="judul-unduh">
       <div>
         <h2 id="judul-unduh">Unduh Deskcabin</h2>
-        <p>Versi 1.1.0 · Sumber terbuka · GPLv3</p>
+        <p>Versi 1.2.0 · Sumber terbuka · GPLv3</p>
         <a href="https://github.com/hairift/Deskcabin/releases/latest">Catatan rilis <svg aria-hidden="true"><use href="#keluar"/></svg></a>
         <a href="https://github.com/hairift/Deskcabin/releases/latest/download/SHA256SUMS.txt">Verifikasi SHA-256 <svg aria-hidden="true"><use href="#keluar"/></svg></a>
       </div>
@@ -120,7 +134,7 @@
     </section>
   </main>
   <footer>
-    <a class="merek" href="#atas"><img src="maskot.png" width="50" height="52" loading="lazy" alt="">Deskcabin</a>
+    <a class="merek" href="#atas"><img src="logo.svg" width="32" height="32" alt="">Deskcabin</a>
     <span>© 2026 Muhammad Arif Triyana</span>
     <a href="https://github.com/hairift/Deskcabin/blob/main/LICENSE">Lisensi GPLv3</a>
     <a href="https://github.com/hairift/Deskcabin/issues">Laporkan masalah</a>

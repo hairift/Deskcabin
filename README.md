@@ -79,6 +79,8 @@ Tangkapan layar berikut direkam dari aplikasi dengan data contoh. Empat bagian p
 
 Menu menggunakan bahasa Indonesia. Judul kartu dan nama kolom mengikuti isi proyek contoh.
 
+Jika bilah sisi proyek lama masih terang saat aplikasi dalam mode gelap, pilih mode otomatis di editor tema proyek atau pilih kembali Laguna.
+
 ![Kanban terang di macOS](site/galeri/mac-terang.png)
 ![Kanban gelap di macOS](site/galeri/mac-gelap.png)
 </details>

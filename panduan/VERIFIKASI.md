@@ -2,6 +2,18 @@
 
 Bedakan keberadaan fitur dalam kode, kelulusan uji otomatis, dan pengalaman pengguna pada perangkat nyata. [Matriks fitur](FITUR.md) merangkum kemampuan setiap antarmuka. Halaman ini mencatat apa yang dijalankan secara langsung.
 
+## Tampilan versi 1.2.0
+
+[Pengujian macOS](https://github.com/hairift/Deskcabin/actions/runs/52886717092) memakai proyek contoh yang sama untuk mode [terang](../site/galeri/mac-terang.png) dan [gelap](../site/galeri/mac-gelap.png). Periksa latar bilah sisi, kolom dan kartu. Proyek yang disimpan dengan mode terang secara eksplisit tetap mempertahankan pilihan tersebut. Pilih kembali Laguna atau atur mode proyek ke otomatis agar mengikuti aplikasi.
+
+[Pengujian Windows](https://github.com/hairift/Deskcabin/actions/runs/52886715867) merekam papan WinUI dari gelap ke terang. Saat alat pengujian aktif, jam animasi bergerak satu langkah setiap 1/30 detik. Aplikasi merender 46 bingkai dari 0 sampai 1,5 detik. [Video MP4](../site/galeri/tinta.mp4) menahan bingkai pertama selama 0,8 detik dan bingkai terakhir selama 1,2 detik agar kedua keadaan mudah dibandingkan. Video memperlihatkan hasil render dan pola tinta. Kecepatan perangkat, waktu persiapan transisi dan jeda pemuatan tidak diukur dalam rekaman ini.
+
+Untuk mengulang perekaman, jalankan alur **Uji dan kemas Deskcabin** dari GitHub Actions. Unduh artefak Galeri, buka direktori light, lalu gabungkan hasil render dengan FFmpeg.
+
+```bash
+ffmpeg -framerate 30 -i tinta-%03d.png -vf "tpad=start_mode=clone:start=24:stop_mode=clone:stop=36" -c:v libx264 -pix_fmt yuv420p -crf 14 -movflags +faststart tinta.mp4
+```
+
 ## Tampilan versi 1.1.0
 
 - [Windows, Linux dan macOS](https://github.com/hairift/Deskcabin/actions/runs/52883354657). Ketiga pekerjaan kompilasi berhasil dan galeri Windows dijalankan pada basis data sementara. GitHub menolak tahap penerbitan dari cabang utama dengan HTTP 403. [Alur berdasarkan tag](https://github.com/hairift/Deskcabin/actions/runs/52884477461) menggunakan komit yang sama. Ketiga paket platform lulus tahap kompilasi, tetapi pembuatan rilis otomatis kembali ditolak. [Pengunggahan melalui draf](https://github.com/hairift/Deskcabin/actions/runs/52885576892) memverifikasi tag, komit, hasil uji dan isi kedua arsip Windows. Kelima unduhan [versi 1.1.0](https://github.com/hairift/Deskcabin/releases/tag/v1.1.0) merespons HTTP 200. Nilai SHA-256 yang dilaporkan GitHub sesuai dengan daftar rilis. Windows ARM64 melalui kompilasi dan pemeriksaan paket tanpa uji pada perangkat ARM64.
@@ -49,6 +61,6 @@ Jalankan skrip dari [panduan pengembangan](PENGEMBANGAN.md). Skrip menggunakan d
 
 1. Buat proyek tanpa data, periksa layar sambutan, kemudian buat kartu dengan judul panjang dan beberapa label.
 2. Buka daftar dan papan. Ubah lebar jendela, buka panel detail dan pastikan kolom di luar layar dapat dicapai dengan menggulir mendatar.
-3. Pilih Laguna, Senja dan Jaring Merah secara bergantian. Ubah mode terang dan gelap. Ulangi dengan pengurangan gerakan aktif.
+3. Pilih Laguna dan Senja secara bergantian. Ubah mode terang dan gelap. Ulangi dengan pengurangan gerakan aktif.
 4. Gunakan papan ketik untuk membuka pencarian, menyeleksi tugas, memindahkan tugas ke kolom berikutnya dan menandainya selesai.
 5. Buka ulang aplikasi untuk memastikan preferensi dan data tersimpan. Bandingkan hasil dengan `deskcabin ringkasan KUNCI`.
