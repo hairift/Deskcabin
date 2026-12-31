@@ -2,9 +2,9 @@
 use super::modal;
 use crate::l10n::tr;
 use crate::{A, ui};
+use deskcabin_core::{LinkKind, ProjectStore};
 use gtk::prelude::*;
 use gtk4 as gtk;
-use deskcabin_core::{LinkKind, ProjectStore};
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 fn names() -> [&'static str; 4] {

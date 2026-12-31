@@ -13,8 +13,8 @@ mod pages;
 mod panel;
 mod pickers;
 mod sidebar;
-mod ui;
 mod tinta;
+mod ui;
 
 use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
@@ -22,13 +22,13 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
 
-use gtk::prelude::*;
-use gtk::{gdk, gio, glib};
-use gtk4 as gtk;
 use deskcabin_core::{
     CoreError, Lane, Module, Pin, PinKind, Priority, Project, ProjectStore, SwimlaneMove, TaskItem, TaskKind,
     TaskLabel, TaskStatus,
 };
+use gtk::prelude::*;
+use gtk::{gdk, gio, glib};
+use gtk4 as gtk;
 
 use crate::l10n::tr;
 

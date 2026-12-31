@@ -684,7 +684,8 @@ fn lane_for(connection: &Connection, task: &TaskItem) -> Result<Lane, CoreError>
 }
 
 fn validate(file: &ExportFile) -> Result<(), CoreError> {
-    if file.format != FORMAT {
+    // Terima ekspor lama tanpa mengubah format ekspor baru.
+    if file.format != FORMAT && file.format != "openboard" {
         return Err(CoreError::import(format!("Unknown file format '{}'.", file.format)));
     }
     if file.version > VERSION {

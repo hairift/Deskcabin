@@ -2,10 +2,10 @@
 
 use std::f64::consts::PI;
 
+use deskcabin_core::{Priority, Project, TaskKind, TaskStatus, ThemeMode};
 use gtk::prelude::*;
 use gtk::{cairo, gdk, gio, glib, pango};
 use gtk4 as gtk;
-use deskcabin_core::{Priority, Project, TaskKind, TaskStatus, ThemeMode};
 
 use crate::icons;
 use crate::l10n::{Lang, lang, tr};
@@ -126,16 +126,16 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
         ThemeMode::Dark => true,
         ThemeMode::Auto => dark,
     };
-    let base = if side_dark { Rgb(0.025,0.14,0.16) } else { Rgb(0.9,0.965,0.94) };
+    let base = if side_dark { Rgb(0.025, 0.14, 0.16) } else { Rgb(0.9, 0.965, 0.94) };
     let strength = (0.07 + 0.65 * intensity) * if side_dark { 0.85 } else { 0.63 };
     let win = stops.map(|s| base.mix(s, strength).css());
     // The page: the window background color with the same gradient washed over it.
-    let page_base = if dark { Rgb(0.055,0.106,0.125) } else { Rgb(1.0,0.99,0.965) };
+    let page_base = if dark { Rgb(0.055, 0.106, 0.125) } else { Rgb(1.0, 0.99, 0.965) };
     let wash = intensity * if dark { 0.55 } else { 0.7 } * 0.22;
     let pages = stops.map(|s| page_base.mix(s, wash));
     let page = pages[1];
     let lane = page.mix(Rgb::gray(0.0), if dark { 0.12 } else { 0.035 });
-    let card = if dark { Rgb(0.116,0.185,0.205) } else { Rgb::gray(1.0) };
+    let card = if dark { Rgb(0.116, 0.185, 0.205) } else { Rgb::gray(1.0) };
     let fg = |is_dark: bool| if is_dark { "#F4FAF8" } else { "#14353B" };
     // Grain is a small noise tile over the gradients, there only for projects that turn it up; the
     // page takes it at half strength.
@@ -371,8 +371,21 @@ const FRENCH_MONTHS: [(&str, &str); 12] = [
 const FRENCH_WEEKDAYS: [&str; 7] = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 const JAPANESE_WEEKDAYS: [&str; 7] = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
 const KOREAN_WEEKDAYS: [&str; 7] = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"];
-const BULAN: [&str; 12] = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const HARI: [&str; 7] = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
+const BULAN: [&str; 12] = [
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+];
+const HARI: [&str; 7] = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
 const VIETNAMESE_WEEKDAYS: [&str; 7] = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
 
 /// The first of a month is "1er".
@@ -405,7 +418,9 @@ fn short_day(day: &glib::DateTime) -> String {
 pub fn long_day(day: &glib::DateTime) -> String {
     let weekday = day.day_of_week() as usize - 1;
     match lang() {
-        Lang::Indonesian => format!("{}, {} {} {}", HARI[weekday],day.day_of_month(),BULAN[day.month() as usize - 1],day.year()),
+        Lang::Indonesian => {
+            format!("{}, {} {} {}", HARI[weekday], day.day_of_month(), BULAN[day.month() as usize - 1], day.year())
+        }
         Lang::English => {
             let month = ENGLISH_MONTHS[day.month() as usize - 1];
             format!("{}, {month} {}, {}", ENGLISH_WEEKDAYS[weekday], day.day_of_month(), day.year())
@@ -737,7 +752,6 @@ pub enum Glyph {
     Dot(Rgb),
     /// A project icon: SVG path data from `icons`.
     Symbol(&'static str),
-
 }
 
 /// The width in characters of the widest of `texts`, as labels count it: a Chinese character is two wide.

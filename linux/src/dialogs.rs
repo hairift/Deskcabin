@@ -7,10 +7,10 @@ pub(crate) mod links;
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use deskcabin_core::{ImportMode, NewProject, Project, TaskItem, TaskStatus, ThemeMode};
 use gtk::prelude::*;
 use gtk::{gdk, gio, glib};
 use gtk4 as gtk;
-use deskcabin_core::{ImportMode, NewProject, Project, TaskItem, TaskStatus, ThemeMode};
 
 use crate::l10n::{self, LANGUAGES, plural, tr};
 use crate::ui::{self, Glyph, Item, Rgb};

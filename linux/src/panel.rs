@@ -2,10 +2,10 @@
 
 use std::path::{Path, PathBuf};
 
+use deskcabin_core::{AgentSession, Attachment, Lane, Module, OutsideLink, TaskItem, TaskLabel};
 use gtk::prelude::*;
 use gtk::{gdk, gio, glib};
 use gtk4 as gtk;
-use deskcabin_core::{AgentSession, Attachment, Lane, Module, OutsideLink, TaskItem, TaskLabel};
 
 use crate::l10n::{Lang, lang, tr};
 use crate::ui::{self, Glyph, Rgb};
@@ -74,9 +74,13 @@ fn format_size(bytes: i64) -> String {
         if mb < 10.0 { format!("{mb:.1} MB") } else { format!("{mb:.0} MB") }
     };
     match lang() {
-        Lang::Indonesian | Lang::French | Lang::German | Lang::Portuguese | Lang::Spanish | Lang::Ukrainian | Lang::Vietnamese => {
-            text.replace('.', ",")
-        }
+        Lang::Indonesian
+        | Lang::French
+        | Lang::German
+        | Lang::Portuguese
+        | Lang::Spanish
+        | Lang::Ukrainian
+        | Lang::Vietnamese => text.replace('.', ","),
         _ => text,
     }
 }

@@ -4,10 +4,10 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use deskcabin_core::{AgentSession, Lane, PinKind, Priority, Project, SwimlaneMove, TaskItem, TaskStatus};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 use gtk4 as gtk;
-use deskcabin_core::{AgentSession, Lane, PinKind, Priority, Project, SwimlaneMove, TaskItem, TaskStatus};
 
 use crate::l10n::{self, plural, tr};
 use crate::ui::{self, Glyph, Item, Rgb};

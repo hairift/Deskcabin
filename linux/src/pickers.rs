@@ -5,12 +5,14 @@ use std::cell::{Cell, RefCell};
 use std::f64::consts::PI;
 use std::rc::Rc;
 
+use deskcabin_core::{Project, ThemeMode};
 use gtk::prelude::*;
 use gtk::{cairo, gdk, gio, glib};
 use gtk4 as gtk;
-use deskcabin_core::{Project, ThemeMode};
 
 use crate::icons;
+
+pub const JARING_MERAH: [&str; 3] = ["#CE1737", "#142345", "#1650A6"];
 use crate::l10n::{self, tr};
 use crate::ui::{self, Glyph, Hsb, Rgb};
 
@@ -427,9 +429,9 @@ pub fn theme_editor(
     let koleksi = ui::hbox(5);
     koleksi.set_halign(gtk::Align::Center);
     for (nama, warna, mode) in [
-        ("Laguna", ["#0F7774", "#64D6C7", "#DAFFE4"], ThemeMode::Light),
-        ("Senja", ["#F39168", "#F8B378", "#EC89AC"], ThemeMode::Light),
-        ("Jaring Merah", ["#DF173C", "#102749", "#1F5190"], ThemeMode::Dark),
+        ("Laguna", ["#03897F", "#72D8CA", "#FFE6AA"], ThemeMode::Light),
+        ("Senja", ["#FA774D", "#FFBD78", "#A35B9A"], ThemeMode::Auto),
+        ("Jaring Merah", JARING_MERAH, ThemeMode::Dark),
     ] {
         let (d, perbarui) = (draft.clone(), run.clone());
         let isi = ui::hbox(4);
@@ -442,8 +444,7 @@ pub fn theme_editor(
                 d.handles = palet.iter().copied().map(Hsb::of).collect();
                 d.selected = 0;
                 d.project.theme_mode = mode;
-                d.project.theme_intensity = 89;
-                d.project.theme_grain = 12;
+                d.project.theme_intensity = 76;
             }
             perbarui();
         }));

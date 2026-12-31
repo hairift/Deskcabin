@@ -13,6 +13,7 @@ namespace Deskcabin.App;
 
 public static class ThemeEditor
 {
+    internal static readonly string[] JaringMerah = { "#CE1737", "#142345", "#1650A6" };
     private const double FieldWidth = 244;
     private const double FieldHeight = 184;
 
@@ -664,7 +665,7 @@ public static class ThemeEditor
         {
             ("Laguna", ThemeMode.Light, new[] { "#03897F", "#72D8CA", "#FFE6AA" }),
             ("Senja", ThemeMode.Auto, new[] { "#FA774D", "#FFBD78", "#A35B9A" }),
-            ("Jaring Merah", ThemeMode.Dark, new[] { "#CE1737", "#142345", "#1650A6" }),
+            ("Jaring Merah", ThemeMode.Dark, JaringMerah),
         })
         {
             var contoh = Ui.Row(0);

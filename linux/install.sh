@@ -1,28 +1,22 @@
 #!/bin/sh
-# Installs Deskcabin for this user: the `deskcabin` executable (the app, and the agent command when
-# given arguments), a desktop entry, and the icon. Nothing needs root.
-#
-# From a release download: run ./install.sh in the unpacked folder; it installs the binary beside it.
-# From the source: it builds first. Needs Rust (rustup) and the GTK 4 headers:
-#   sudo apt install build-essential libgtk-4-dev
-# The font and the other app icons are inside the binary.
+# Instalasi untuk pengguna saat ini. Tidak membutuhkan akses root.
 set -eu
 cd "$(dirname "$0")"
 
 if [ -x ./deskcabin ] && [ -f ./deskcabin.png ]; then
-  binary=./deskcabin icon=./deskcabin.png
+  binary=./deskcabin icon=./deskcabin.png lisensi=.
 else
   if ! command -v cargo >/dev/null 2>&1; then
-    echo "Rust's cargo is required to build Deskcabin. Install the stable toolchain from https://rustup.rs and try again." >&2
+    echo "Pasang Rust stabil dari https://rustup.rs untuk membangun Deskcabin, lalu coba kembali." >&2
     exit 1
   fi
   if ! command -v pkg-config >/dev/null 2>&1 || ! pkg-config --atleast-version=4.12 gtk4; then
-    echo "GTK 4.12 development files are required to build Deskcabin." >&2
-    echo "Install libgtk-4-dev (Ubuntu/Debian), gtk4 (Arch), or gtk4-devel (Fedora)." >&2
+    echo "Berkas pengembangan GTK 4.12 diperlukan untuk membangun Deskcabin." >&2
+    echo "Pasang libgtk-4-dev (Ubuntu/Debian), gtk4 (Arch), atau gtk4-devel (Fedora)." >&2
     exit 1
   fi
   cargo build --release --locked
-  binary=target/release/deskcabin icon=../site/shared/icons/columns-dark.png
+  binary=target/release/deskcabin icon=../site/shared/icons/columns-dark.png lisensi=..
 fi
 
 bin="${XDG_BIN_HOME:-$HOME/.local/bin}"
@@ -30,19 +24,28 @@ data="${XDG_DATA_HOME:-$HOME/.local/share}"
 id=io.github.hairift.Deskcabin
 
 install -Dm755 "$binary" "$bin/deskcabin"
-# An icon already chosen in Settings stays.
+for nama in LICENSE MIT.txt; do
+  install -Dm644 "$lisensi/$nama" "$data/licenses/Deskcabin/$nama"
+done
+if [ -f ./fonts/Inter-LICENSE.txt ]; then
+  font=./fonts/Inter-LICENSE.txt
+else
+  font=./Inter-LICENSE.txt
+fi
+install -Dm644 "$font" "$data/licenses/Deskcabin/Inter-LICENSE.txt"
+# Pertahankan pilihan ikon pengguna.
 [ -f "$data/icons/hicolor/256x256/apps/$id.png" ] || install -Dm644 "$icon" "$data/icons/hicolor/256x256/apps/$id.png"
 mkdir -p "$data/applications"
-# The full path: launchers don't always have ~/.local/bin on their PATH.
+# Gunakan jalur lengkap untuk peluncur aplikasi.
 cat > "$data/applications/$id.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=Deskcabin
-Comment=Plan. Organize. Execute.
+Comment=Kelola proyek dan tugas secara lokal
 Exec=$bin/deskcabin
 Icon=$id
 Categories=Office;ProjectManagement;
 StartupWMClass=$id
 DESKTOP
 
-echo "installed $bin/deskcabin"
+echo "Deskcabin terpasang di $bin/deskcabin"

@@ -1,9 +1,9 @@
 //! Edit one global connector setting at a time. The core owns validation and secret storage.
 
+use deskcabin_core::connector::{Connectors, FieldKind, Installed, manifest::Field};
 use gtk::prelude::*;
 use gtk::{gio, glib};
 use gtk4 as gtk;
-use deskcabin_core::connector::{Connectors, FieldKind, Installed, manifest::Field};
 
 use crate::l10n::tr;
 use crate::{A, ui};

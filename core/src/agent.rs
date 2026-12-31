@@ -2309,8 +2309,8 @@ mod tests {
     #[test]
     fn the_built_in_guide_stops_before_the_notes_for_code_changes() {
         let guide = super::guide();
-        assert!(guide.starts_with("# Working with Deskcabin tasks"));
-        assert!(guide.contains("## Where the data is"));
+        assert!(guide.starts_with("# Mengelola tugas Deskcabin"));
+        assert!(guide.contains("## Lokasi data"));
         assert!(!guide.contains("Working on Deskcabin's code"));
         assert!(!guide.contains("<!--"));
     }

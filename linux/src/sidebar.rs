@@ -1,9 +1,9 @@
 //! The sidebar: one project at a time, its tabs, pins, modules, and labels, and the projects along
 //! the top.
 
+use deskcabin_core::PinKind;
 use gtk::prelude::*;
 use gtk4 as gtk;
-use deskcabin_core::PinKind;
 
 use crate::l10n::tr;
 use crate::ui::{self, Glyph};
@@ -54,6 +54,10 @@ pub fn build(app: &A) {
         None => brand.append(&ui::icon("kanban")),
     }
     brand.append(&ui::lbl("Deskcabin", "brand"));
+    if s.projects.iter().any(|p| p.id == s.pid && p.theme_colors == crate::pickers::JARING_MERAH) {
+        brand.append(&ui::spacer());
+        brand.append(&jaring());
+    }
     top.append(&brand);
     let handle = gtk::WindowHandle::new();
     handle.set_child(Some(&top));
@@ -223,15 +227,52 @@ pub fn build(app: &A) {
     }
     if let Some(p) = s.projects.iter().find(|p| p.id == s.pid).cloned() {
         let a = app.clone();
-        bottom.append(&ui::button(&ui::glyph(Glyph::Symbol(ui::symbol("sparkles")), 18), "bare", tr!("Edit Theme…"), move || dialogs::edit_theme(&a, &p)));
+        bottom.append(&ui::button(
+            &ui::glyph(Glyph::Symbol(ui::symbol("sparkles")), 18),
+            "bare",
+            tr!("Edit Theme…"),
+            move || dialogs::edit_theme(&a, &p),
+        ));
     }
     let gelap = app.dark();
     let (simbol, judul) = if gelap { ("sun.max.fill", tr!("Light")) } else { ("moon.stars", tr!("Dark")) };
     let a = app.clone();
     bottom.append(&ui::button(&ui::glyph(Glyph::Symbol(ui::symbol(simbol)), 18), "bare", judul, move || {
-        a.st.borrow_mut().appearance = if gelap {1} else {2};
+        a.st.borrow_mut().appearance = if gelap { 1 } else { 2 };
         a.save_settings();
         a.refresh();
     }));
     bar.append(&bottom);
+}
+
+/// Motif jaring di pojok identitas aplikasi, tanpa berkas gambar tambahan.
+fn jaring() -> gtk::DrawingArea {
+    use std::f64::consts::FRAC_PI_2;
+    let bidang = gtk::DrawingArea::new();
+    bidang.set_content_width(48);
+    bidang.set_content_height(36);
+    bidang.set_draw_func(|_, cr, w, _| {
+        cr.translate(w as f64, 0.0);
+        cr.set_source_rgba(0.96, 0.99, 1.0, 0.56);
+        cr.set_line_width(1.05);
+        let titik = |i: f64, r: f64| {
+            let sudut = FRAC_PI_2 * i / 6.0;
+            (-sudut.cos() * r, sudut.sin() * r)
+        };
+        for i in 0..=6 {
+            let (x, y) = titik(i as f64, 52.0);
+            cr.move_to(0.0, 0.0);
+            cr.line_to(x, y);
+        }
+        for r in [9.0, 18.0, 29.0, 43.0] {
+            cr.move_to(-r, 0.0);
+            for i in 1..=6 {
+                let (a, b) = titik(i as f64 - 0.5, r * 0.87);
+                let (x, y) = titik(i as f64, r);
+                cr.curve_to(a, b, a, b, x, y);
+            }
+        }
+        let _ = cr.stroke();
+    });
+    bidang
 }
