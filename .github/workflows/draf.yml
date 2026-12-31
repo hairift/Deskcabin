@@ -1,0 +1,51 @@
+name: Lengkapi draf rilis dari paket teruji
+on:
+  workflow_dispatch:
+    inputs:
+      nomor:
+        type: string
+        description: Nomor alur release.yml yang berjalan pada tag rilis
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  unggah:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      RUN_ID: ${{ inputs.nomor }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Cocokkan tag, komit dan hasil uji
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          api="repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID"
+          gh api "$api" > "$RUNNER_TEMP/asal.json"
+          tag=$(jq -er 'select(.event == "push" and .path == ".github/workflows/release.yml") | .head_branch' "$RUNNER_TEMP/asal.json")
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse "refs/tags/$tag^{commit}")" = "$(jq -r .head_sha "$RUNNER_TEMP/asal.json")"
+          gh api "$api/jobs" | jq -e '[.jobs[] | select(.conclusion == "success") | .name] | contains(["windows","linux","dmg"])'
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.nomor }}
+          path: dist
+          pattern: "{macOS,Linux,Windows}"
+          merge-multiple: true
+      - name: Sertakan konektor dan nilai SHA-256
+        run: |
+          git archive --format=zip --prefix=Deskcabin-konektor/ -o dist/Deskcabin-konektor.zip "refs/tags/$TAG" samples CONNECTORS.md LICENSE MIT.txt HAK-CIPTA.txt
+          cd dist
+          berkas=(Deskcabin.dmg Deskcabin-linux-x86_64.tar.gz Deskcabin-windows-x64.zip Deskcabin-windows-arm64.zip Deskcabin-konektor.zip)
+          for nama in "${berkas[@]}"; do test -s "$nama"; done
+          for arsip in Deskcabin-windows-*.zip; do
+            unzip -Z1 "$arsip" | grep -i 'Assets/miles.png$'
+          done
+          sha256sum "${berkas[@]}" > SHA256SUMS.txt
+          gh release upload "$TAG" "${berkas[@]}" SHA256SUMS.txt
