@@ -2,9 +2,4 @@ Deskcabin © 2026 Muhammad Arif Triyana
 Modifikasi, identitas visual, dan distribusi Deskcabin menggunakan GNU GPL versi 3 (LICENSE).
 Pertahankan pemberitahuan hak cipta dan lisensi saat mendistribusikan salinan atau turunan.
 Komponen yang diadaptasi tetap memiliki pemberitahuan MIT dalam MIT.txt.
-Kode sumber versi ini tersedia di https://github.com/hairift/Deskcabin/tree/v1.1.0
-
-Ilustrasi Miles Morales (site/miles.png) berasal dari berkas yang disediakan
-pemilik proyek. Hak karakter dan ilustrasi tetap pada pemegang hak masing-masing.
-Lisensi GPL untuk kode Deskcabin tidak mencakup ilustrasi ini maupun
-reproduksinya di tangkapan layar. Izin distribusi terpisah belum diverifikasi.
+Kode sumber versi ini tersedia di https://github.com/hairift/Deskcabin/tree/v1.2.0

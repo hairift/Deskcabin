@@ -4,7 +4,7 @@ on:
   push:
     tags: ['v*']
 env:
-  VERSI: '1.1.0'
+  VERSI: '1.2.0'
 permissions:
   contents: read
 
@@ -121,7 +121,6 @@ jobs:
           path: artifacts/Deskcabin-windows-*.zip
           if-no-files-found: error
       - name: Uji tampilan pada data contoh
-        if: github.event_name == 'workflow_dispatch'
         working-directory: windows
         shell: pwsh
         timeout-minutes: 5
@@ -138,10 +137,10 @@ jobs:
             $p = Start-Process ../dist/uji/Deskcabin.exe -WindowStyle Hidden -PassThru
             if (!$p.WaitForExit(90000)) { Stop-Process -Id $p.Id }
             Get-Content "$folder/app.log"
-            if (!(Test-Path "$env:APP_SNAPSHOT/papan.png")) { throw "Gambar papan gagal dibuat" }
+            if (!(Test-Path "$env:APP_SNAPSHOT/terang.png")) { throw "Gambar papan gagal dibuat" }
           }
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always()
         with:
           name: Galeri
           path: galeri/

@@ -2,7 +2,7 @@
 <h1 align="center">Deskcabin</h1>
 <p align="center"><strong>Papan kerja pribadi untuk Windows, macOS dan Linux.</strong><br>Atur tugas, tenggat, catatan dan waktu kerja tanpa harus membuat akun.</p>
 <p align="center">
-  <a href="https://github.com/hairift/Deskcabin/releases/latest"><img alt="Versi 1.1.0" src="https://img.shields.io/badge/versi-1.1.0-285847?style=flat-square"></a>
+  <a href="https://github.com/hairift/Deskcabin/releases/latest"><img alt="Versi 1.2.0" src="https://img.shields.io/badge/versi-1.2.0-285847?style=flat-square"></a>
   <img alt="Inti Rust" src="https://img.shields.io/badge/Rust-inti%20aplikasi-814d3c?style=flat-square&amp;logo=rust">
   <img alt="Data lokal SQLite" src="https://img.shields.io/badge/SQLite-data%20lokal-445856?style=flat-square&amp;logo=sqlite">
   <a href="LICENSE"><img alt="GPL versi 3" src="https://img.shields.io/badge/lisensi-GPLv3-454742?style=flat-square"></a>
@@ -62,11 +62,10 @@ Tangkapan layar berikut direkam dari aplikasi dengan data contoh. Empat bagian p
 </details>
 
 <details>
-<summary><strong>Mode gelap, Senja dan Jaring Merah</strong></summary>
+<summary><strong>Mode gelap dan tema Senja</strong></summary>
 
 ![Mode gelap](site/galeri/gelap.png)
 ![Tema Senja](site/galeri/senja.png)
-![Tema Jaring Merah](site/galeri/jaring.png)
 </details>
 
 <details>
@@ -109,9 +108,9 @@ Pilih mode sistem, terang atau gelap dalam pengaturan tampilan. Gunakan editor t
 |---|---|---|
 | Laguna | Hijau sage dengan aksen pinus pada latar putih hangat | `#DCE6DF` · `#89A99B` · `#315C50` |
 | Senja | Tanah liat dan cokelat hangat, mengikuti mode aplikasi | `#ECE0D6` · `#C08C6B` · `#814D3C` |
-| Jaring Merah | Merah bata dan arang dengan Miles Morales di bilah sisi | `#272631` · `#713C49` · `#B9535B` |
 
-Untuk melihat Miles Morales, buka proyek, pilih Jaring Merah dan tampilkan bilah sisi. Jika ruang vertikal terbatas, perbesar tinggi jendela. Pada proyek dari versi sebelumnya, pilih kembali palet untuk menerapkan warna baru.
+
+[Tonton perpindahan dari gelap ke terang](https://hairift.github.io/Deskcabin/galeri/tinta.mp4)
 
 Saat mode berganti, sapuan tinta menyebar dari sudut kanan atas sekitar 1,5 detik. Pengaturan pengurangan gerakan sistem dapat menonaktifkan efek ini. Coba juga tombol tema di [situs Deskcabin](https://hairift.github.io/Deskcabin/).
 
@@ -153,5 +152,3 @@ Untuk MCP, gunakan jalur absolut CLI sebagai program dan `mcp` sebagai argumen t
 Inti Rust melayani antarmuka C# dan WinUI 3 di Windows, SwiftUI dan AppKit di macOS, serta Rust dan GTK 4 di Linux. [Panduan pengembangan](panduan/PENGEMBANGAN.md) memuat diagram arsitektur, cara membangun setiap aplikasi, pengujian dan tahapan kontribusi. Sertakan versi aplikasi, sistem operasi serta langkah reproduksi saat [melaporkan masalah](https://github.com/hairift/Deskcabin/issues).
 
 **Deskcabin © 2026 Muhammad Arif Triyana.** Anda dapat mempelajari, memodifikasi dan mendistribusikan Deskcabin sesuai [GNU GPL versi 3](LICENSE). Sertakan nama pencipta melalui [pemberitahuan hak cipta](HAK-CIPTA.txt), pertahankan [pemberitahuan komponen MIT](MIT.txt), tandai perubahan dan sediakan kode sumber yang sesuai ketika mendistribusikan versi turunan.
-
-Ilustrasi Miles Morales dalam tema Jaring Merah dan tangkapan layarnya dikecualikan dari lisensi kode. Izin distribusi ilustrasi belum diverifikasi. Lihat [keterangan aset](HAK-CIPTA.txt).

@@ -31,7 +31,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\**" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="../../../site/miles.png" Link="Assets/miles.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../../site/logo.png" Link="Assets/logo.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../../site/maskot.png" Link="Assets/maskot.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../../MIT.txt" Link="licenses/MIT.txt" CopyToPublishDirectory="PreserveNewest" Visible="false" />

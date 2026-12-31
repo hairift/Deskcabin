@@ -63,7 +63,7 @@ Gunakan macOS 15+, Xcode dengan Swift 6.2 atau lebih baru dan Rust. Skrip mengha
 ```bash
 cargo test --manifest-path core/Cargo.toml --locked
 ./mac/build.sh
-VERSION=1.1.0 SIGN_IDENTITY=- ./mac/build.sh --dmg
+VERSION=1.2.0 SIGN_IDENTITY=- ./mac/build.sh --dmg
 ```
 
 Build biasa mengaktifkan alat uji. Opsi `--dmg` menghilangkannya dari aplikasi distribusi. Lihat [uji seret kartu](../mac/tools/drag-release.md).

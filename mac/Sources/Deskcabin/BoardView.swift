@@ -185,7 +185,13 @@ private struct LaneColumn: View, @MainActor Equatable {
         .frame(maxHeight: .infinity, alignment: .top)
         .background(
             RoundedRectangle(cornerRadius: Board.laneCorner, style: .continuous)
-                .fill(.quaternary.opacity(dropSlot == nil ? 0.3 : isFolded ? 0.9 : 0.5))
+                .fill(WarnaKabin.kolom)
+                .overlay {
+                    if dropSlot != nil {
+                        RoundedRectangle(cornerRadius: Board.laneCorner, style: .continuous)
+                            .fill(.tint.opacity(isFolded ? 0.18 : 0.08))
+                    }
+                }
         )
         .clipShape(RoundedRectangle(cornerRadius: Board.laneCorner, style: .continuous))
         .onChange(of: isFolded, initial: true) { _, isFolded in
@@ -960,7 +966,7 @@ private struct SwimlaneSection: View {
         }
         .background(
             RoundedRectangle(cornerRadius: Board.laneCorner, style: .continuous)
-                .fill(.quaternary.opacity(0.22))
+                .fill(WarnaKabin.kolom)
         )
         .overlay(
             RoundedRectangle(cornerRadius: Board.laneCorner, style: .continuous)

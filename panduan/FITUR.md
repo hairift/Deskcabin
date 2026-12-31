@@ -1,6 +1,6 @@
 # Cakupan fitur desktop
 
-Matriks ini memetakan kemampuan dasar yang diadaptasi untuk Deskcabin 1.1.0. Ini adalah inventaris kode untuk perencanaan uji, bukan laporan 450 uji interaktif. Kolom **Ya**, **Sebagian** dan **Tidak** menunjukkan dukungan antarmuka pada setiap sistem. Untuk baris CLI dan MCP, penilaian mencakup alat yang disertakan bersama aplikasi.
+Matriks ini memetakan kemampuan dasar yang diadaptasi untuk Deskcabin 1.2.0. Ini adalah inventaris kode untuk perencanaan uji, bukan laporan 450 uji interaktif. Kolom **Ya**, **Sebagian** dan **Tidak** menunjukkan dukungan antarmuka pada setiap sistem. Untuk baris CLI dan MCP, penilaian mencakup alat yang disertakan bersama aplikasi.
 
 Misalnya, pengguna Linux dapat menghubungkan repositori lewat CLI meskipun pengaturannya belum tersedia di jendela. Tampilan beranda yang beragam di macOS tidak otomatis tersedia di Windows. Gunakan [panduan perintah](../AGENTS.md) untuk jalur alternatif.
 

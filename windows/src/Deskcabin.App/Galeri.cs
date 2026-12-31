@@ -71,10 +71,10 @@ internal static class Galeri
             akar.Width = lebar;
             akar.Height = tinggi;
             await Task.Delay(500);
-            async Task Simpan(string nama)
+            async Task Simpan(string nama, bool susun = true)
             {
-                jendela.RenderNow();
-                await Task.Delay(750);
+                if (susun) jendela.RenderNow();
+                await Task.Delay(susun ? 750 : 40);
                 akar.UpdateLayout();
                 var gambar = new RenderTargetBitmap();
                 await gambar.RenderAsync(akar, lebar, tinggi);
@@ -124,8 +124,16 @@ internal static class Galeri
             model.Settings.Set(SettingKey.Appearance, AppAppearance.Dark);
             await Task.Delay(2200);
             await Simpan("gelap");
-            model.UpdateProject(PaletProyek.Jaring.Terapkan(proyek));
-            await Simpan("jaring");
+            var selesai = new TaskCompletionSource<bool>();
+            TransisiTinta.Rekam = async nomor =>
+            {
+                await Simpan($"tinta-{nomor:D3}", false);
+                if (nomor == 45) selesai.TrySetResult(true);
+            };
+            model.Settings.Set(SettingKey.Appearance, AppAppearance.Light);
+            await selesai.Task.WaitAsync(TimeSpan.FromSeconds(55));
+            TransisiTinta.Rekam = null;
+            await Simpan("terang");
         }
         catch (Exception galat)
         {

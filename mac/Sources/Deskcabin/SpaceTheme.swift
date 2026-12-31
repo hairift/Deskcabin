@@ -5,6 +5,7 @@ import SwiftUI
 /// Warna mengikuti tampilan jendela atau mode bilah samping masing-masing proyek.
 enum WarnaKabin {
     static let latar = pasangan(0xF6F5F0, 0x202522)
+    static let kolom = pasangan(0xEBEDE7, 0x272D29)
     static let kartu = pasangan(0xFFFEFA, 0x303733)
     static let teks = pasangan(0x252D2B, 0xE6E9E3)
     static let redup = pasangan(0x56625C, 0xB1BDB5)
@@ -37,7 +38,7 @@ struct SpaceTheme: Equatable {
     /// 0 to 1.
     var grain: Double
     var bidangDatar = false
-    var dasarGelap = false
+    var bilahGelap = Color.clear
 
     static let none = SpaceTheme(colors: [.gray], mode: .auto, intensity: 0, grain: 0)
 
@@ -71,7 +72,12 @@ struct SpaceTheme: Equatable {
         )
         let palet = PaletKabin.cocok(project)
         bidangDatar = palet != nil
-        dasarGelap = palet?.mode == .dark
+        // Pada mode gelap, gunakan pasangan warna sendiri agar latar tidak menjadi abu-abu.
+        if let palet {
+            bilahGelap = palet.kode == PaletKabin.senja.kode
+                ? Color(.sRGB, red: 0.263, green: 0.200, blue: 0.176)
+                : Color(.sRGB, red: 0.149, green: 0.208, blue: 0.176)
+        }
     }
 
     /// The theme colors, or the project color when none are set.
@@ -98,7 +104,7 @@ struct SpaceTheme: Equatable {
         mixed.stops = zip(stops, other.stops).map { $0.mix(with: $1, by: t) }
         mixed.mode = t < 0.5 ? mode : other.mode
         mixed.bidangDatar = t < 0.5 ? bidangDatar : other.bidangDatar
-        mixed.dasarGelap = t < 0.5 ? dasarGelap : other.dasarGelap
+        mixed.bilahGelap = bilahGelap.mix(with: other.bilahGelap, by: t)
         mixed.base = base.mix(with: other.base, by: t)
         mixed.baseOpacity = baseOpacity + (other.baseOpacity - baseOpacity) * t
         mixed.intensity = intensity + (other.intensity - intensity) * t
@@ -196,11 +202,7 @@ struct ThemeBackground: View, Animatable {
                 base.opacity(0.92 * shown.intensity)
             }
             if shown.bidangDatar {
-                let warna = shown.stops[0]
-                // Jaga kontras saat pengguna mengganti mode terang atau gelap secara manual.
-                let latar = isDark ? Color(white: 0.11) : Color(white: 0.98)
-                let kadar = shown.dasarGelap == isDark ? 1.0 : 0.14
-                latar.mix(with: warna, by: kadar)
+                (isDark ? shown.bilahGelap : shown.stops[0])
                     .opacity(isWash ? 0.04 * shown.intensity : min(1, shown.intensity * 1.3))
             } else {
                 LinearGradient(colors: shown.stops, startPoint: .topLeading, endPoint: .bottomTrailing)

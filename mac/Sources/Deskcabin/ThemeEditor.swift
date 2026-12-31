@@ -140,10 +140,9 @@ struct PaletKabin {
     let mode: ThemeMode
     var warna: [HSB] { kode.compactMap(HSB.init(hex:)) }
 
-    static let laguna = PaletKabin(nama: "Laguna", kode: ["#DCE6DF", "#89A99B", "#315C50"], mode: .light)
+    static let laguna = PaletKabin(nama: "Laguna", kode: ["#DCE6DF", "#89A99B", "#315C50"], mode: .auto)
     static let senja = PaletKabin(nama: "Senja", kode: ["#ECE0D6", "#C08C6B", "#814D3C"], mode: .auto)
-    static let jaring = PaletKabin(nama: "Jaring Merah", kode: ["#272631", "#713C49", "#B9535B"], mode: .dark)
-    static let semua = [laguna, senja, jaring]
+    static let semua = [laguna, senja]
 
     static func cocok(_ proyek: Project) -> PaletKabin? {
         let kode = proyek.themeColors.map { $0.uppercased() }

@@ -19,14 +19,6 @@ public sealed class SidebarView
     private ThemeBackdrop? peekBackdrop;
     private bool floating;
     private readonly Grid pages = new();
-    private readonly Image miles = new()
-    {
-        Stretch = Stretch.Uniform,
-        HorizontalAlignment = HorizontalAlignment.Center,
-        VerticalAlignment = VerticalAlignment.Top,
-        IsHitTestVisible = false,
-        Visibility = Visibility.Collapsed,
-    };
     private readonly Grid spaceBar = new() { Height = 52 };
     private readonly StackPanel homeArea = new() { Margin = new Thickness(8, 4, 8, 4) };
     private readonly SolidColorBrush primaryInk = new();
@@ -50,11 +42,7 @@ public sealed class SidebarView
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        Grid.SetRow(miles, 2);
-        root.Children.Add(miles);
-        root.SizeChanged += (_, _) => PerbaruiMiles();
-        Grid.SetRow(homeArea, 3);
+        Grid.SetRow(homeArea, 2);
         root.Children.Add(homeArea);
         Grid.SetRow(pages, 1);
         pages.Clip = new RectangleGeometry();
@@ -132,24 +120,8 @@ public sealed class SidebarView
         peekBackdrop.Render();
     }
 
-    // Ilustrasi memiliki baris sendiri sehingga daftar proyek tetap dapat digulir.
-    private void PerbaruiMiles()
-    {
-        var tampil = root.ActualHeight >= 620 && !Accessibility.HighContrast &&
-            shell.Settings.Choice(SettingKey.ThemeTint, ThemeTint.Window) != ThemeTint.Off &&
-            PaletProyek.Kenali(shell.Backdrop.CurrentTheme()) == PaletProyek.Jaring;
-        if (tampil)
-        {
-            miles.Source ??= AppIcon.Gambar("miles.png");
-            miles.Height = Math.Clamp(root.ActualHeight - 592, 108, 192);
-            miles.Width = miles.Height * 786 / 918;
-        }
-        miles.Visibility = tampil ? Visibility.Visible : Visibility.Collapsed;
-    }
-
     public void ApplyTheme()
     {
-        PerbaruiMiles();
         UpdatePeekTheme();
         var dark = shell.Backdrop.SidebarIsDark();
         root.RequestedTheme = dark ? ElementTheme.Dark : ElementTheme.Light;

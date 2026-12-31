@@ -45,7 +45,7 @@ jobs:
           berkas=(Deskcabin.dmg Deskcabin-linux-x86_64.tar.gz Deskcabin-windows-x64.zip Deskcabin-windows-arm64.zip Deskcabin-konektor.zip)
           for nama in "${berkas[@]}"; do test -s "$nama"; done
           for arsip in Deskcabin-windows-*.zip; do
-            unzip -Z1 "$arsip" | grep -i 'Assets/miles.png$'
+            unzip -Z1 "$arsip" | grep -i 'bin/deskcabin.exe$'
           done
           sha256sum "${berkas[@]}" > SHA256SUMS.txt
           gh release upload "$TAG" "${berkas[@]}" SHA256SUMS.txt

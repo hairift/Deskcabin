@@ -17,12 +17,6 @@ use crate::ui::{self, Glyph, Hsb, Rgb};
 
 pub const LAGUNA: [&str; 3] = ["#DCE6DF", "#89A99B", "#315C50"];
 pub const SENJA: [&str; 3] = ["#ECE0D6", "#C08C6B", "#814D3C"];
-pub const JARING_MERAH: [&str; 3] = ["#272631", "#713C49", "#B9535B"];
-
-// Versi lama menyimpan kode warna, tanpa nama tema. Pertahankan pilihan pengguna.
-pub fn jaring_merah(warna: &[String]) -> bool {
-    warna == JARING_MERAH || warna == ["#CE1737", "#142345", "#1650A6"]
-}
 
 /// A popover beside `anchor`. Its parent is the window's content, not the anchor: the page under it
 /// is rebuilt after each change, and the popover has to outlive that.
@@ -439,7 +433,6 @@ pub fn theme_editor(
     for (nama, warna, mode) in [
         ("Laguna", LAGUNA, ThemeMode::Light),
         ("Senja", SENJA, ThemeMode::Auto),
-        ("Jaring Merah", JARING_MERAH, ThemeMode::Dark),
     ] {
         let (d, perbarui) = (draft.clone(), run.clone());
         let isi = ui::hbox(4);

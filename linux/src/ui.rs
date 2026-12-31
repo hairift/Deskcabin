@@ -126,15 +126,14 @@ pub fn stylesheet(project: Option<&Project>, dark: bool, accent: Rgb) -> String 
     let warna = |kode: &str| Rgb::hex(kode).expect("kode warna bawaan");
     let dasar = warna(if side_dark { "#29322D" } else { "#DFE7DE" });
     let palet = project.map(|p| p.theme_colors.as_slice()).unwrap_or_default();
-    let jaring = crate::pickers::jaring_merah(palet);
-    let bawaan = palet.is_empty() || palet == crate::pickers::LAGUNA || palet == crate::pickers::SENJA || jaring;
+    let bawaan = palet.is_empty() || palet == crate::pickers::LAGUNA || palet == crate::pickers::SENJA;
     let win = if bawaan {
-        let latar = match (palet.is_empty(), side_dark, jaring) {
-            (true, _, _) => dasar,
-            (_, true, true) => dasar.mix(stops[0], intensity),
-            (_, true, false) => dasar.mix(stops[2], intensity * 0.5),
-            (_, false, true) => dasar.mix(stops[2], intensity * 0.3),
-            _ => dasar.mix(stops[0], intensity),
+        let latar = if palet.is_empty() {
+            dasar
+        } else if side_dark {
+            dasar.mix(stops[2], intensity * 0.5)
+        } else {
+            dasar.mix(stops[0], intensity)
         };
         [latar.css(), latar.css(), latar.css()]
     } else {

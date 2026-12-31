@@ -11,7 +11,12 @@ namespace Deskcabin.App;
 internal sealed class TransisiTinta
 {
     private const int Tahap = 256;
-    private const int LebarTepi = 9;
+    private const int LebarTepi = 6;
+    private const int DurasiMs = 1500;
+#if TEST_TOOLS
+    // Jam simulasi hanya untuk merekam hasil render WinUI di lingkungan uji.
+    internal static Func<int, Task>? Rekam { get; set; }
+#endif
     private int urutan;
     private Image? lapisan;
 
@@ -20,7 +25,14 @@ internal sealed class TransisiTinta
         var giliran = ++urutan;
         if (lapisan is not null) akar.Children.Remove(lapisan);
         lapisan = null;
-        if (!Motion.Enabled || !akar.IsLoaded || akar.ActualWidth < 1 || akar.ActualHeight < 1)
+#if TEST_TOOLS
+        var rekam = Rekam;
+        var bingkai = 0;
+        bool Animasi() => rekam != null || Motion.Enabled;
+#else
+        static bool Animasi() => Motion.Enabled;
+#endif
+        if (!Animasi() || !akar.IsLoaded || akar.ActualWidth < 1 || akar.ActualHeight < 1)
         {
             terapkan();
             return;
@@ -69,9 +81,13 @@ internal sealed class TransisiTinta
             var waktu = Stopwatch.StartNew();
             var langkah = 0;
             const int akhir = Tahap + LebarTepi;
-            while (langkah < akhir && giliran == urutan && akar.IsLoaded && Motion.Enabled)
+            while (langkah < akhir && giliran == urutan && akar.IsLoaded && Animasi())
             {
-                var t = Math.Min(1.0, waktu.Elapsed.TotalMilliseconds / 1450);
+                var milidetik = waktu.Elapsed.TotalMilliseconds;
+#if TEST_TOOLS
+                if (rekam != null) milidetik = bingkai * 1000.0 / 30;
+#endif
+                var t = Math.Min(1.0, milidetik / DurasiMs);
                 var tujuan = (int)(akhir * (t * 0.4 + t * t * (3 - 2 * t) * 0.6));
                 if (tujuan > langkah)
                 {
@@ -88,6 +104,13 @@ internal sealed class TransisiTinta
                     langkah = tujuan;
                     Gambar();
                 }
+#if TEST_TOOLS
+                if (rekam != null)
+                {
+                    await rekam(bingkai++);
+                    continue;
+                }
+#endif
                 await Task.Delay(16);
             }
         }
@@ -142,8 +165,8 @@ internal sealed class TransisiTinta
             var lengkung = Riak(u * 12 + 2, v * 8 + 1);
             var ombak = 0.23 * Riak(u * 9, v * 6)
                 + 0.105 * Riak(1 + u * 31 + lengkung, 1 + v * 24 - lengkung)
-                + 0.048 * Riak(3 + u * 89 + 5 * lengkung, 3 + v * 73 - 5 * lengkung)
-                + 0.02 * Riak(u * 208, v * 167);
+                + 0.066 * Riak(3 + u * 89 + 5 * lengkung, 3 + v * 73 - 5 * lengkung)
+                + 0.029 * Riak(u * 208, v * 167);
             var posisi = jarak + ombak * Math.Clamp(5 * Math.Min(jarak, 1 - jarak), 0, 1);
             batas[Math.Clamp((int)(posisi * Tahap), 0, Tahap - 1)].Add(i);
         }

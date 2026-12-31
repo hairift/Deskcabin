@@ -9,12 +9,6 @@ use crate::l10n::tr;
 use crate::ui::{self, Glyph};
 use crate::{A, Filter, View, dialogs};
 
-thread_local! {
-    static ILUSTRASI: Option<gtk::gdk::Texture> = gtk::gdk::Texture::from_bytes(
-        &gtk::glib::Bytes::from_static(include_bytes!("../../site/miles.png"))
-    ).ok();
-}
-
 fn row(icon: &impl IsA<gtk::Widget>, text: &str, trailing: &str, selected: bool, f: impl Fn() + 'static) -> gtk::Box {
     let row = ui::tab_stop(gtk::Orientation::Horizontal, 10);
     row.add_css_class("ob-row");
@@ -60,11 +54,6 @@ pub fn build(app: &A) {
         None => brand.append(&ui::icon("kanban")),
     }
     brand.append(&ui::lbl("Deskcabin", "brand"));
-    let tema_jaring = s.projects.iter().any(|p| p.id == s.pid && crate::pickers::jaring_merah(&p.theme_colors));
-    if tema_jaring {
-        brand.append(&ui::spacer());
-        brand.append(&jaring());
-    }
     top.append(&brand);
     let handle = gtk::WindowHandle::new();
     handle.set_child(Some(&top));
@@ -211,21 +200,6 @@ pub fn build(app: &A) {
         .child(&list)
         .build();
     bar.append(&scroller);
-    // Gambar statis menempati ruang sendiri. Daftar di atasnya tetap dapat digulir.
-    if tema_jaring && s.ruang_ilustrasi {
-        ILUSTRASI.with(|gambar| {
-            if let Some(tekstur) = gambar {
-                let miles = gtk::Image::from_paintable(Some(tekstur));
-                miles.set_size_request(134, 156);
-                miles.set_pixel_size(156);
-                miles.set_can_target(false);
-                miles.set_halign(gtk::Align::Center);
-                miles.set_margin_bottom(8);
-                bar.append(&miles);
-            }
-        });
-    }
-
     // Pintasan tema di sisi bawah, terpisah dari pemilih proyek.
     let bottom = ui::hbox(4);
     let a = app.clone();
@@ -264,36 +238,4 @@ pub fn build(app: &A) {
         a.refresh();
     }));
     bar.append(&bottom);
-}
-
-/// Motif jaring di pojok identitas aplikasi, tanpa berkas gambar tambahan.
-fn jaring() -> gtk::DrawingArea {
-    use std::f64::consts::FRAC_PI_2;
-    let bidang = gtk::DrawingArea::new();
-    bidang.set_content_width(48);
-    bidang.set_content_height(36);
-    bidang.set_draw_func(|_, cr, w, _| {
-        cr.translate(w as f64, 0.0);
-        cr.set_source_rgba(0.96, 0.99, 1.0, 0.56);
-        cr.set_line_width(1.05);
-        let titik = |i: f64, r: f64| {
-            let sudut = FRAC_PI_2 * i / 6.0;
-            (-sudut.cos() * r, sudut.sin() * r)
-        };
-        for i in 0..=6 {
-            let (x, y) = titik(i as f64, 52.0);
-            cr.move_to(0.0, 0.0);
-            cr.line_to(x, y);
-        }
-        for r in [9.0, 18.0, 29.0, 43.0] {
-            cr.move_to(-r, 0.0);
-            for i in 1..=6 {
-                let (a, b) = titik(i as f64 - 0.5, r * 0.87);
-                let (x, y) = titik(i as f64, r);
-                cr.curve_to(a, b, a, b, x, y);
-            }
-        }
-        let _ = cr.stroke();
-    });
-    bidang
 }
