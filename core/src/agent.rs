@@ -1988,6 +1988,12 @@ pub fn parse_command(args: &[String]) -> Result<Command, CoreError> {
             options.insert("path".into(), json!(positional[1..].join(" ")));
             "import_file"
         }
+        "ringkasan" => {
+            exactly(1, "ringkasan <PROYEK> [--module MODUL] [--label LABEL]")?;
+            options.insert("project".into(), json!(positional[0]));
+            options.insert("include_done".into(), json!(true));
+            "list_tasks"
+        }
         "tasks" => {
             need(1, "tasks <PROJECT> [--status S] [--label L] [--module M] [--agent A] [--session S] [--all]")?;
             options.insert("project".into(), json!(positional[0]));
@@ -2979,6 +2985,12 @@ mod tests {
             parse_command(&argv("tasks|WEB|--all")).unwrap(),
             Command::Tool("list_tasks", json!({ "project": "WEB", "include_done": true }))
         );
+        assert_eq!(
+            parse_command(&argv("ringkasan|WEB|--module|Rilis")).unwrap(),
+            Command::Tool("list_tasks", json!({ "project": "WEB", "include_done": true, "module": "Rilis" }))
+        );
+        assert!(parse_command(&argv("ringkasan")).is_err());
+        assert!(parse_command(&argv("ringkasan|WEB|kedua")).is_err());
         assert!(matches!(parse_command(&argv("delete|WEB-1")).unwrap(), Command::Refused(_)));
         assert_eq!(
             parse_command(&argv("archive|WEB-1")).unwrap(),
@@ -3408,6 +3420,7 @@ mod tests {
             .unwrap();
         assert_eq!(att3["filename"], "notes.txt");
         let att3_id = att3["id"].as_str().unwrap().to_string();
+        #[cfg(unix)]
         let att3_path = std::path::PathBuf::from(att3["path"].as_str().unwrap());
         assert!(run(&store, "add_attachment", json!({ "id": "WEB-1", "path": src_b_str, "filename": 123 })).is_err());
 

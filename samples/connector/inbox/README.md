@@ -1,44 +1,20 @@
-# Inbox File
+# Kotak masuk dari berkas
 
-A tiny Deskcabin connector, kept as the example for [CONNECTORS.md](../../../CONNECTORS.md). Each
-line you write into a text file becomes a work item.
+Contoh untuk Python 3 ini mengubah setiap baris berisi teks menjadi satu judul tugas. Gunakan berkas khusus. **Konektor mengosongkan berkas setelah impor berhasil.** Semua tugas masuk dalam satu transaksi. Izin yang diminta adalah `read` dan `write-tasks`.
 
-## What it does
-
-- Its settings are all in Settings › Connectors, in its row: the file (type a path or choose one),
-  the project its items go to, and a lane (To Do unless you name another). It isn't listed in
-  Project Settings.
-- Every minute, each non-empty line in the file becomes a work item in that lane, with the line as
-  its title. A file's items are added in one batch, so either all of them are added or none are.
-  Then the file is emptied.
-- The connector's row shows "Added 3 items" or "Nothing new".
-- Validate checks that the file exists.
-- It asks only for `read` and `write-tasks`. Its edits show in History as `inbox`.
-
-## Try it
+Buat dahulu proyek berkunci WEB. Jalankan contoh ini di Bash dari akar repositori.
 
 ```bash
-touch ~/inbox.txt
+berkas=$(mktemp)
 deskcabin connector add samples/connector/inbox --yes
-deskcabin connector set inbox file ~/inbox.txt
+deskcabin connector set inbox file "$berkas"
 deskcabin connector set inbox project WEB
-deskcabin connector set inbox lane "In Progress"   # optional
-deskcabin connector enable inbox
-echo "Call the printer people" >> ~/inbox.txt
+deskcabin connector run inbox --check
+printf '%s\n' 'Periksa formulir kontak' 'Tulis panduan pengguna' >> "$berkas"
 deskcabin connector run inbox
+deskcabin tasks WEB
 ```
 
-The app (or `deskcabin connector serve`) then runs it every minute. `deskcabin connector log inbox`
-shows what each run did.
+Kolom tujuan bawaan adalah `To Do`. Pilih kolom lain dengan `deskcabin connector set inbox lane "In Progress"`. Aktifkan pemrosesan tiap menit dengan `deskcabin connector enable inbox`. Hentikan dengan `deskcabin connector disable inbox`. Periksa riwayat beraktor `inbox` atau jalankan `deskcabin connector log inbox`.
 
-## How it's built
-
-- [`connector.json`](connector.json): its id, schedule (`every: 1m`), permissions, and its
-  settings (`file`, `project`, `lane`).
-- [`bin/inbox`](bin/inbox): Python 3, no packages. It reads its settings as JSON on stdin, and
-  sends `create_task` calls to `$DESKCABIN batch`. It prints `{"status": …}` or
-  `{"error": …, "setting": "file"}` lines for the app, and writes the rest to stderr, which goes
-  to its log.
-
-On macOS and Linux it starts the Python script. On Windows, `bin/inbox.cmd` starts the same script
-with `py -3` or `python`.
+Kembali ke [panduan konektor](../../../CONNECTORS.md).

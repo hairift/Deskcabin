@@ -14,6 +14,7 @@ Tanda kurung siku menandai opsi. Ganti WEB dan WEB-12 dengan kunci dan nomor And
 
 ```text
 deskcabin projects
+deskcabin ringkasan WEB [--module Launch] [--label Bug]
 deskcabin repository WEB /absolute/path/to/repo
 deskcabin tasks WEB [--status doing] [--label Bug] [--module Launch] [--blocked] [--parent WEB-1] [--all] [--archived]
 [--agent claude] [--session working]

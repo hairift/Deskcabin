@@ -5,3 +5,5 @@
 *.png binary
 *.ico binary
 *.ttf binary
+samples/connector/*/bin/* text eol=lf
+*.cmd text eol=crlf

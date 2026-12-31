@@ -1014,6 +1014,18 @@ mod tests {
     }
 
     #[test]
+    fn impor_lama_mempertahankan_data_dengan_identitas_baru() {
+        let asal = ProjectStore::open(IN_MEMORY.into()).unwrap();
+        asal.create_project("Pesisir".into()).unwrap();
+        let lama = asal.export_json().unwrap().replacen("\"deskcabin\"", "\"openboard\"", 1);
+        let tujuan = ProjectStore::open(IN_MEMORY.into()).unwrap();
+        tujuan.import_json(lama, ImportMode::Replace).unwrap();
+        let hasil: serde_json::Value = serde_json::from_str(&tujuan.export_json().unwrap()).unwrap();
+        assert_eq!(hasil["format"], "deskcabin");
+        assert_eq!(hasil["projects"][0]["name"], "Pesisir");
+    }
+
+    #[test]
     fn version_one_files_import_into_lanes_by_status() {
         let json = r#"{
             "format": "deskcabin", "version": 1, "exported_at": 1,

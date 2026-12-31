@@ -10,6 +10,53 @@ use serde_json::Value;
 use crate::ProjectStore;
 use crate::agent::{self, Command};
 
+/// Hitung tugas yang tampak setelah penyaringan tanpa membocorkan catatan.
+fn ringkas_proyek(tugas: &[Value]) -> Value {
+    let mut selesai = 0usize;
+    let mut berjalan = 0;
+    let mut terhambat = Vec::new();
+    let mut prioritas = Vec::new();
+    for item in tugas {
+        if item["status"] == "done" {
+            selesai += 1;
+            continue;
+        }
+        if item["status"] == "doing" {
+            berjalan += 1;
+        }
+        if item["blocked"] == true {
+            terhambat.push(&item["id"]);
+        } else if matches!(item["priority"].as_str(), Some("urgent" | "high")) {
+            prioritas.push(&item["id"]);
+        }
+    }
+    let total = tugas.len();
+    serde_json::json!({
+        "total": total,
+        "selesai": selesai,
+        "tersisa": total - selesai,
+        "persen_selesai": (selesai * 100).checked_div(total).unwrap_or(0),
+        "sedang_dikerjakan": berjalan,
+        "terhambat": terhambat,
+        "prioritas_tanpa_hambatan": prioritas
+    })
+}
+
+#[test]
+fn ringkasan_memisahkan_hambatan_dan_mengabaikan_prioritas_yang_selesai() {
+    use serde_json::json;
+    let hasil = ringkas_proyek(&[
+        json!({"id":"A-1", "status":"done", "priority":"urgent"}),
+        json!({"id":"A-2", "status":"doing", "priority":"high", "blocked":true}),
+        json!({"id":"A-3", "status":"todo", "priority":"urgent"}),
+    ]);
+    assert_eq!(hasil["persen_selesai"], 33);
+    assert_eq!(hasil["sedang_dikerjakan"], 1);
+    assert_eq!(hasil["terhambat"], json!(["A-2"]));
+    assert_eq!(hasil["prioritas_tanpa_hambatan"], json!(["A-3"]));
+    assert_eq!(ringkas_proyek(&[])["persen_selesai"], 0);
+}
+
 /// Runs one command line (the arguments after the program name) and returns its exit status.
 pub fn run(mut args: Vec<String>) -> i32 {
     let store_path = take_store_option(&mut args)
@@ -55,6 +102,12 @@ pub fn run(mut args: Vec<String>) -> i32 {
             store.set_actor(cli_actor());
             match agent::call(&store, tool, &arguments) {
                 Ok(value) => {
+                    // Gunakan izin baca dan filter yang sama dengan daftar tugas.
+                    let value = if args.first().is_some_and(|kata| kata == "ringkasan") {
+                        ringkas_proyek(value.as_array().expect("list_tasks mengembalikan daftar"))
+                    } else {
+                        value
+                    };
                     println!("{}", serde_json::to_string_pretty(&value).unwrap_or_default());
                     0
                 }
