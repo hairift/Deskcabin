@@ -1,0 +1,64 @@
+name: Periksa tampilan Linux dan macOS
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan GTK dan layar virtual
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-4-dev xvfb xauth imagemagick
+          cargo build --release --manifest-path linux/Cargo.toml --locked
+      - name: Uji jendela dengan data sementara
+        run: |
+          export DESKCABIN_STORE="$RUNNER_TEMP/contoh.sqlite"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/konfigurasi"
+          mkdir -p "$XDG_CONFIG_HOME/Deskcabin" galeri
+          printf 'language=id\nsize=1280x800\nappearance=light\n' > "$XDG_CONFIG_HOME/Deskcabin/settings"
+          touch "$DESKCABIN_STORE"
+          app=linux/target/release/deskcabin
+          "$app" project-add "Studio Pesisir" --key WEB
+          "$app" add WEB "Periksa formulir kontak" --type bug --priority high --status doing
+          "$app" add WEB "Tulis profil studio" --priority medium --status doing
+          "$app" add WEB "Pilih foto galeri" --status todo
+          "$app" add WEB "Desain halaman utama" --status done
+          "$app" add WEB "Rancang tema gelap" --status backlog
+          "$app" ringkasan WEB | jq -e '.total == 5 and .persen_selesai == 20'
+          xvfb-run -a -s "-screen 0 1280x800x24" bash -ec '
+            linux/target/release/deskcabin &
+            pid=$!
+            sleep 6
+            kill -0 "$pid"
+            import -window root galeri/linux.png
+            kill "$pid"
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GaleriLinux
+          path: galeri/linux.png
+          if-no-files-found: error
+  mac:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan aplikasi dengan alat uji
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          SIGN_IDENTITY=- mac/build.sh --debug
+      - name: Rekam papan dalam dua mode
+        timeout-minutes: 3
+        run: |
+          export APP_STORE="$(mktemp -d /tmp/deskcabin.XXXXXX)/uji.sqlite"
+          export APP_SEED=1 APP_SNAPSHOT_BOARD_ONLY=1 APP_SNAPSHOT="$RUNNER_TEMP/galeri"
+          "$HOME/Applications/Deskcabin.app/Contents/MacOS/Deskcabin" -AppleLanguages '(id)' -AppleLocale id_ID
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: GaleriMac
+          path: |
+            ${{ runner.temp }}/galeri/kanban-light.png
+            ${{ runner.temp }}/galeri/kanban-dark.png
+          if-no-files-found: error
