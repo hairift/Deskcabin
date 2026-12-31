@@ -166,6 +166,7 @@ final class BoardDrag: NSObject {
     let pointer = DragPointer()
     let geometry = BoardGeometry()
     #if TEST_TOOLS
+    var posisiGulirUji: [String: CGFloat] = [:]
     var testBoardFrame: CGRect = .zero
     var testEndCalls = 0
     var testCommittedDrops = 0

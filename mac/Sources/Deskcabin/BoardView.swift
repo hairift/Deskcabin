@@ -384,6 +384,9 @@ private struct LaneScrollView<Content: View>: View {
         .scrollIndicators(.never)
         .scrollPosition($scrollPosition)
         .onScrollGeometryChange(for: ScrollGeometry.self, of: { $0 }) { _, geometry in
+            #if TEST_TOOLS
+            drag.posisiGulirUji[laneID] = geometry.contentOffset.y
+            #endif
             scrollMetrics.geometry = geometry
             drag.scrolled(model: model)
         }

@@ -1512,36 +1512,30 @@ enum SnapshotRunner {
             log("VERTICAL missing geometry")
             exit(1)
         }
-        func firstVisible() -> Int {
-            model.tasks(in: lane).enumerated().first { _, task in
-                task.id != drag.pointer.task?.id && (drag.geometry.cards[task.id].map { $0.intersects(viewport) && $0.height > 0 } ?? false)
-            }?.offset ?? -1
-        }
+        // Kartu yang keluar dari layar didaur ulang. Ukur posisi gulir dari
+        // SwiftUI agar hasilnya tidak bergantung pada umur tampilan kartu.
+        let awal = drag.posisiGulirUji[lane.id] ?? 0
         let start = CGPoint(x: frame.midX, y: frame.midY)
-        // Ukur perpindahan nyata selama penunjuk diam. Kecepatan layar virtual
-        // bervariasi dan SwiftUI dapat mendaur ulang kartu di antara dua bingkai.
-        func tungguGulir(y: CGFloat, sampai: (Int) -> Bool) async -> Int {
+        func tungguGulir(y: CGFloat, sampai: (CGFloat) -> Bool) async -> CGFloat {
             drag.update(task, location: CGPoint(x: viewport.midX, y: y), start: start, model: model)
-            for _ in 0..<100 {
-                try? await Task.sleep(for: .milliseconds(40))
-                let indeks = firstVisible()
-                if indeks >= 0 && sampai(indeks) {
-                    drag.update(task, location: CGPoint(x: viewport.midX, y: viewport.midY), start: start, model: model)
-                    try? await Task.sleep(for: .milliseconds(180))
-                    return firstVisible()
-                }
+            for _ in 0..<80 {
+                try? await Task.sleep(for: .milliseconds(50))
+                guard let posisi = drag.posisiGulirUji[lane.id], sampai(posisi) else { continue }
+                drag.update(task, location: CGPoint(x: viewport.midX, y: viewport.midY), start: start, model: model)
+                try? await Task.sleep(for: .milliseconds(180))
+                return drag.posisiGulirUji[lane.id] ?? .nan
             }
-            log("VERTICAL batas waktu, indeks akhir \(firstVisible())")
-            return -1
+            log("VERTICAL batas waktu, posisi akhir \(drag.posisiGulirUji[lane.id] ?? .nan)")
+            return .nan
         }
-        let down = await tungguGulir(y: viewport.maxY - 4) { $0 >= 10 }
+        let bawah = await tungguGulir(y: viewport.maxY - 4) { $0 - awal >= 720 }
         capture(window, to: output.appending(path: "vertical-bottom.png"))
-        let up = await tungguGulir(y: viewport.minY + 4) { $0 <= down - 6 }
+        let atas = await tungguGulir(y: viewport.minY + 4) { bawah - $0 >= 560 }
         capture(window, to: output.appending(path: "vertical-top.png"))
         drag.abandon(task, model: model)
         try? await Task.sleep(for: .milliseconds(400))
-        log("VERTICAL first visible after down \(down), after up \(up), still dragging \(model.dragging != nil)")
-        guard down > 1, up >= 0, up < down, model.dragging == nil else { exit(1) }
+        log("VERTICAL awal \(awal), bawah \(bawah), atas \(atas), masih diseret \(model.dragging != nil)")
+        guard bawah - awal >= 600, bawah - atas >= 450, model.dragging == nil else { exit(1) }
     }
 
     static let modes: [(String, NSAppearance.Name)] = [("light", .aqua), ("dark", .darkAqua)]
