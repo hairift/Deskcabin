@@ -71,4 +71,5 @@ jobs:
           path: |
             ${{ runner.temp }}/galeri/kanban-light.png
             ${{ runner.temp }}/galeri/kanban-dark.png
+            ${{ runner.temp }}/galeri/vertical-*.png
           if-no-files-found: error

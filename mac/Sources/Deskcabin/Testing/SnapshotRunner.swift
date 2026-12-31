@@ -113,6 +113,7 @@ enum SnapshotRunner {
             if model.defaults.choice(SettingKey.swimlanes, default: SwimlaneGroup.none) == .none {
                 await checkVerticalDrag(model: model, window: window, output: output)
             }
+            if failures > 0 { exit(1) }
             NSApp.terminate(nil)
             return
         }
@@ -1517,13 +1518,25 @@ enum SnapshotRunner {
             }?.offset ?? -1
         }
         let start = CGPoint(x: frame.midX, y: frame.midY)
-        drag.update(task, location: CGPoint(x: viewport.midX, y: viewport.maxY - 4), start: start, model: model)
-        try? await Task.sleep(for: .milliseconds(1200))
-        let down = firstVisible()
+        // Ukur perpindahan nyata selama penunjuk diam. Kecepatan layar virtual
+        // bervariasi dan SwiftUI dapat mendaur ulang kartu di antara dua bingkai.
+        func tungguGulir(y: CGFloat, sampai: (Int) -> Bool) async -> Int {
+            drag.update(task, location: CGPoint(x: viewport.midX, y: y), start: start, model: model)
+            for _ in 0..<100 {
+                try? await Task.sleep(for: .milliseconds(40))
+                let indeks = firstVisible()
+                if indeks >= 0 && sampai(indeks) {
+                    drag.update(task, location: CGPoint(x: viewport.midX, y: viewport.midY), start: start, model: model)
+                    try? await Task.sleep(for: .milliseconds(180))
+                    return firstVisible()
+                }
+            }
+            log("VERTICAL batas waktu, indeks akhir \(firstVisible())")
+            return -1
+        }
+        let down = await tungguGulir(y: viewport.maxY - 4) { $0 >= 10 }
         capture(window, to: output.appending(path: "vertical-bottom.png"))
-        drag.update(task, location: CGPoint(x: viewport.midX, y: viewport.minY + 4), start: start, model: model)
-        try? await Task.sleep(for: .milliseconds(1200))
-        let up = firstVisible()
+        let up = await tungguGulir(y: viewport.minY + 4) { $0 <= down - 6 }
         capture(window, to: output.appending(path: "vertical-top.png"))
         drag.abandon(task, model: model)
         try? await Task.sleep(for: .milliseconds(400))
